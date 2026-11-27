@@ -1,12 +1,1362 @@
---[[
- .____                  ________ ___.    _____                           __                
- |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
- |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
- |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
- |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
-         \/          \/         \/    \/                \/     \/     \/                   
-          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
-
-]]--
-
-local v0=game:GetService("Players");local v1=game:GetService("RunService");local v2=game:GetService("UserInputService");local v3=game:GetService("TweenService");local v4=game:GetService("SoundService");local v5=game:GetService("Debris");local v6=game:GetService("Lighting");local v7=v0.LocalPlayer;if  not v7 then return;end local v8=v7:WaitForChild("PlayerGui");if v8:FindFirstChild("EliseyDLL_V15") then v8.EliseyDLL_V15:Destroy();end local v9=Color3.fromRGB(382 -127 ,60 + 25 ,231 -56 );local v10=Color3.fromRGB(160,7 + 38 ,665 -(306 + 254) );local v11=Color3.fromRGB(130,2 + 26 ,82);local v12=Color3.fromRGB(500 -245 ,70,170);local v13=Color3.fromRGB(1722 -(899 + 568) ,132 + 68 ,235);local v14=Color3.fromRGB(11,26 -15 ,618 -(268 + 335) );local v15=Color3.fromRGB(17,307 -(60 + 230) ,595 -(426 + 146) );local v16=Color3.fromRGB(3 + 21 ,1480 -(282 + 1174) ,843 -(569 + 242) );local v17=Color3.fromRGB(129 -84 ,3 + 42 ,56);local v18={theme="Pink",espEnabled=true,box=true,fill=true,chams=true,skeleton=true,headDot=true,tracers=false,info=true,weaponEsp=true,visCheckEsp=true,useTeamColor=false,maxEspDist=1200,customSky=true,skyTheme="Pink Night",aim=true,flickOnShot=true,snapLine=true,aimPart="Head",wallCheck=true,showFov=true,fovRadius=1144 -(706 + 318) ,smooth=1251.16 -(721 + 530) ,noclip=false,spinbot=false,spinSpeed=1296 -(945 + 326) ,hackerSkin=true,jumpRings=true,teamCheck=true,watermark=true,keybinds=true,hitLogs=true,hitSound=true,hitEffect=true,hit3D=true,crosshair=true,unloaded=false};local v19={menu={kind="KeyCode",value=Enum.KeyCode.Insert,label="Insert"},aim={kind="UserInputType",value=Enum.UserInputType.MouseButton2,label="RMB"},espToggle={kind="KeyCode",value=Enum.KeyCode.F3,label="F3"},noclip={kind="KeyCode",value=Enum.KeyCode.N,label="N"},spin={kind="KeyCode",value=Enum.KeyCode.C,label="C"}};local v20,v21,v22=nil,0 -0 ,nil;local v23,v24,v25={},{},{};local function v26(v254) table.insert(v23,v254);return v254;end local v27=Instance.new("ScreenGui");v27.Name="EliseyDLL_V15";v27.IgnoreGuiInset=true;v27.ResetOnSpawn=false;v27.Parent=v8;local v32=Instance.new("Folder",v27);v32.Name="ESPLayer";local v34={ClockTime=v6.ClockTime,Brightness=v6.Brightness,Ambient=v6.Ambient,OutdoorAmbient=v6.OutdoorAmbient,ColorShift_Top=v6.ColorShift_Top,ColorShift_Bottom=v6.ColorShift_Bottom};local v35={};for v255,v256 in ipairs(v6:GetChildren()) do if (v256:IsA("Sky") or v256:IsA("Atmosphere")) then table.insert(v35,v256);end end local v36=Instance.new("Sky");v36.Name="EliseyCustomSky";v36.StarCount=4005 + 495 ;v36.CelestialBodiesShown=true;local v40=Instance.new("Atmosphere");v40.Name="EliseyAtmosphere";local v42=Instance.new("BloomEffect");v42.Name="EliseyBloom";v42.Intensity=700.45 -(271 + 429) ;v42.Size=24;v42.Threshold=1.15 + 0 ;local v47=Instance.new("ColorCorrectionEffect");v47.Name="EliseyColorCorrection";v47.Saturation=1500.18 -(1408 + 92) ;v47.Contrast=1086.08 -(461 + 625) ;local v51={["Pink Night"]={clock=1309.2 -(993 + 295) ,brightness=1.6 + 0 ,ambient=Color3.fromRGB(1266 -(418 + 753) ,21 + 34 ,90),outdoor=Color3.fromRGB(130,75,13 + 107 ),topShift=Color3.fromRGB(75 + 180 ,28 + 82 ,190),botShift=Color3.fromRGB(599 -(406 + 123) ,1804 -(1749 + 20) ,80),atmDensity=0.34 + 0 ,atmOffset=0.25,atmColor=Color3.fromRGB(255,1442 -(1249 + 73) ,70 + 125 ),atmDecay=Color3.fromRGB(1260 -(466 + 679) ,35,228 -133 ),atmGlare=0.45,atmHaze=2.6 -1 ,ccTint=Color3.fromRGB(2155 -(106 + 1794) ,74 + 158 ,63 + 183 ),Bk="rbxassetid://159454299",Dn="rbxassetid://159454296",Ft="rbxassetid://159454293",Lf="rbxassetid://159454286",Rt="rbxassetid://159454300",Up="rbxassetid://159454288"},["Noir Black"]={clock=0 -0 ,brightness=1.1,ambient=Color3.fromRGB(94 -59 ,149 -(4 + 110) ,42),outdoor=Color3.fromRGB(632 -(57 + 527) ,1475 -(41 + 1386) ,159 -(17 + 86) ),topShift=Color3.fromRGB(120,120,89 + 41 ),botShift=Color3.fromRGB(15,33 -18 ,57 -37 ),atmDensity=166.42 -(122 + 44) ,atmOffset=0.15 -0 ,atmColor=Color3.fromRGB(40,132 -92 ,40 + 8 ),atmDecay=Color3.fromRGB(3 + 15 ,36 -18 ,87 -(30 + 35) ),atmGlare=0.15 + 0 ,atmHaze=1259 -(1043 + 214) ,ccTint=Color3.fromRGB(831 -611 ,220,1440 -(323 + 889) ),Bk="rbxassetid://159454299",Dn="rbxassetid://159454296",Ft="rbxassetid://159454293",Lf="rbxassetid://159454286",Rt="rbxassetid://159454300",Up="rbxassetid://159454288"},["Vaporwave Sunset"]={clock=18.3,brightness=5.1 -3 ,ambient=Color3.fromRGB(700 -(361 + 219) ,65,105),outdoor=Color3.fromRGB(485 -(53 + 267) ,21 + 69 ,548 -(15 + 398) ),topShift=Color3.fromRGB(255,145,1187 -(18 + 964) ),botShift=Color3.fromRGB(357 -262 ,27 + 18 ,110),atmDensity=0.38 + 0 ,atmOffset=0.4,atmColor=Color3.fromRGB(1105 -(20 + 830) ,110 + 30 ,326 -(116 + 10) ),atmDecay=Color3.fromRGB(12 + 148 ,798 -(542 + 196) ,130),atmGlare=0.65 -0 ,atmHaze=1.1 + 1 ,ccTint=Color3.fromRGB(130 + 125 ,81 + 144 ,632 -392 ),Bk="rbxassetid://271042516",Dn="rbxassetid://271077243",Ft="rbxassetid://271042556",Lf="rbxassetid://271042310",Rt="rbxassetid://271042467",Up="rbxassetid://271077958"},["Deep Galaxy"]={clock=0.5,brightness=2.4 -1 ,ambient=Color3.fromRGB(70,1601 -(1126 + 425) ,500 -(118 + 287) ),outdoor=Color3.fromRGB(372 -277 ,1186 -(118 + 1003) ,125),topShift=Color3.fromRGB(556 -366 ,110,632 -(142 + 235) ),botShift=Color3.fromRGB(204 -159 ,25,16 + 54 ),atmDensity=977.3 -(553 + 424) ,atmOffset=0.2,atmColor=Color3.fromRGB(195,226 -106 ,255),atmDecay=Color3.fromRGB(71 + 9 ,35,120 + 0 ),atmGlare=0.35,atmHaze=1.4,ccTint=Color3.fromRGB(141 + 101 ,99 + 133 ,146 + 109 ),Bk="rbxassetid://159454299",Dn="rbxassetid://159454296",Ft="rbxassetid://159454293",Lf="rbxassetid://159454286",Rt="rbxassetid://159454300",Up="rbxassetid://159454288"}};local function v52() v36.Parent,v40.Parent,v42.Parent,v47.Parent=nil,nil,nil,nil;for v671,v672 in ipairs(v35) do if v672 then v672.Parent=v6;end end for v673,v674 in pairs(v34) do pcall(function() v6[v673]=v674;end);end end local function v53() if ( not v18.customSky or v18.unloaded) then v52();return;end local v261=v51[v18.skyTheme] or v51["Pink Night"] ;for v675,v676 in ipairs(v35) do if (v676 and (v676.Parent==v6)) then v676.Parent=nil;end end v6.ClockTime,v6.Brightness=v261.clock,v261.brightness;v6.Ambient,v6.OutdoorAmbient=v261.ambient,v261.outdoor;v6.ColorShift_Top,v6.ColorShift_Bottom=v261.topShift,v261.botShift;v36.SkyboxBk,v36.SkyboxDn=v261.Bk,v261.Dn;v36.SkyboxFt,v36.SkyboxLf=v261.Ft,v261.Lf;v36.SkyboxRt,v36.SkyboxUp=v261.Rt,v261.Up;v36.Parent=v6;v40.Density,v40.Offset=v261.atmDensity,v261.atmOffset;v40.Color,v40.Decay=v261.atmColor,v261.atmDecay;v40.Glare,v40.Haze=v261.atmGlare,v261.atmHaze;v40.Parent=v6;v47.TintColor=v261.ccTint;v47.Saturation=((v18.theme=="Black") and  -(0.35 -0)) or 0.18 ;v42.Parent,v47.Parent=v6,v6;end pcall(v53);local v54,v55={},{};local function v56() local v305=v7.Character;if v305 then for v750,v751 in ipairs(v305:GetDescendants()) do if v751:IsA("BasePart") then if (v54[v751]~=nil) then v751.CanCollide=v54[v751];else local v1061=0 -0 ;local v1062;while true do if (v1061==(0 -0)) then v1062=v751.Name;v751.CanCollide=(v1062=="Head") or (v1062=="Torso") or (v1062=="UpperTorso") or (v1062=="LowerTorso") or (v1062=="HumanoidRootPart") ;break;end end end end end end v54={};for v677,v678 in pairs(v55) do if (v677 and v677.Parent) then v677.CanCollide=true;end end v55={};end local v57=OverlapParams.new();v57.FilterType=Enum.RaycastFilterType.Exclude;v26(v1.Stepped:Connect(function() if v18.unloaded then return;end if  not v18.noclip then if ((next(v54)~=nil) or (next(v55)~=nil)) then v56();end return;end local v306=v7.Character;local v307=v306 and v306:FindFirstChild("HumanoidRootPart") ;local v308=v306 and v306:FindFirstChildOfClass("Humanoid") ;if ( not v306 or  not v307) then return;end for v679,v680 in ipairs(v306:GetDescendants()) do if v680:IsA("BasePart") then if (v54[v680]==nil) then v54[v680]=v680.CanCollide;end if v680.CanCollide then v680.CanCollide=false;end end end v57.FilterDescendantsInstances={v306};local v310=workspace:GetPartBoundsInBox(v307.CFrame * CFrame.new(0,0.8 -0 ,0) ,Vector3.new(757.2 -(239 + 514) ,4.4,4.2),v57);local v311={};for v681,v682 in ipairs(v310) do if (v682:IsA("BasePart") and v682.CanCollide) then if ((v682.Position.Y + (v682.Size.Y * (0.5 + 0)))>(v307.Position.Y-(1331.3 -(797 + 532)))) then local v1014=0 + 0 ;while true do if (v1014==(1 + 0)) then v682.CanCollide=false;break;end if (v1014==0) then v311[v682]=true;v55[v682]=true;v1014=2 -1 ;end end end end end for v683,v684 in pairs(v55) do if  not v311[v683] then local v753=0;while true do if (v753==(1202 -(373 + 829))) then if (v683 and v683.Parent) then v683.CanCollide=true;end v55[v683]=nil;break;end end end end if (v308 and (v308.MoveDirection.Magnitude>0)) then v307.CFrame=v307.CFrame + (v308.MoveDirection * (731.16 -(476 + 255))) ;end end));local v60,v61,v62,v63={},{},{},{};local v64=nil;local function v65() for v685,v686 in ipairs(v63) do if (v686 and v686.Parent) then v686:Destroy();end end v63={};for v687,v688 in pairs(v60) do if (v687 and v687.Parent) then v687.Color,v687.Material,v687.Transparency=v688.color,v688.material,v688.transparency;end end v60={};for v689,v690 in pairs(v61) do if (v689 and v689.Parent) then v689.Transparency=v690;end end v61={};for v691,v692 in pairs(v62) do if (v691 and v691.Parent) then if v691:IsA("Shirt") then v691.ShirtTemplate=v692;elseif v691:IsA("Pants") then v691.PantsTemplate=v692;elseif v691:IsA("ShirtGraphic") then v691.Graphic=v692;end end end v62={};end local function v66(v312,v313,v314,v315,v316,v317) local v318=1130 -(369 + 761) ;local v319;local v320;while true do if (v318==(3 + 1)) then return v319;end if (v318==(5 -2)) then v320=Instance.new("WeldConstraint");v320.Part0,v320.Part1,v320.Parent=v313,v319,v319;v318=7 -3 ;end if (v318==(238 -(64 + 174))) then v319=Instance.new("Part");v319.Size,v319.Color,v319.Material=v314,v315,v316 or Enum.Material.SmoothPlastic ;v318=1 + 0 ;end if (v318==(1 -0)) then v319.CanCollide,v319.Massless,v319.CastShadow=false,true,false;v319.CFrame=v313.CFrame * v317 ;v318=338 -(144 + 192) ;end if (v318==(218 -(42 + 174))) then v319.Parent=v312;table.insert(v63,v319);v318=3;end end end local function v67(v321,v322,v323) local v324=0 + 0 ;local v325;local v326;local v327;local v328;local v329;local v330;local v331;while true do if (v324==(2 + 0)) then v327.Size,v327.BackgroundColor3,v327.BorderSizePixel=UDim2.new(1 + 0 ,1504 -(363 + 1141) ,1581 -(1183 + 397) ,0 -0 ),Color3.fromRGB(9 + 3 ,9 + 3 ,1991 -(1913 + 62) ),0 + 0 ;v328=Instance.new("Frame",v327);v328.Size,v328.Position=UDim2.new(0.84 -0 ,1933 -(565 + 1368) ,0.04 -0 ,0),UDim2.new(1661.08 -(1477 + 184) ,0 -0 ,0.16 + 0 ,856 -(564 + 292) );v324=4 -1 ;end if (v324==3) then v328.BackgroundColor3,v328.BorderSizePixel=v9,0 -0 ;v329=Instance.new("TextLabel",v327);v329.Size,v329.Position=UDim2.new(304.9 -(244 + 60) ,0 + 0 ,0.3,0),UDim2.new(476.05 -(41 + 435) ,0,1001.24 -(938 + 63) ,0 + 0 );v324=1129 -(936 + 189) ;end if (v324==(2 + 3)) then v330.Size,v330.Position=UDim2.new(1613.86 -(1565 + 48) ,0 + 0 ,1138.14 -(782 + 356) ,0),UDim2.new(0.07,267 -(176 + 91) ,0.58,0);v330.BackgroundTransparency,v330.Font,v330.TextScaled=2 -1 ,Enum.Font.Code,true;v330.TextColor3,v330.Text=Color3.fromRGB(324 -104 ,220,1327 -(975 + 117) ),"> root@hacker:~#";v324=1881 -(157 + 1718) ;end if (v324==(4 + 0)) then v329.BackgroundTransparency,v329.Font,v329.TextScaled=3 -2 ,Enum.Font.Code,true;v329.TextColor3,v329.Text=v9,"Elisey.dll";v330=Instance.new("TextLabel",v327);v324=17 -12 ;end if ((1019 -(697 + 321))==v324) then v326.AlwaysOnTop,v326.LightInfluence=false,0;table.insert(v63,v326);v327=Instance.new("Frame",v326);v324=2;end if (v324==(16 -10)) then v331=Instance.new("Frame",v327);v331.Size,v331.Position=UDim2.new(0.84 -0 ,0 -0 ,0.03 + 0 ,0 -0 ),UDim2.new(0.08 -0 ,0,0.78,1227 -(322 + 905) );v331.BackgroundColor3,v331.BorderSizePixel=v10,611 -(602 + 9) ;break;end if (v324==0) then v325=v66(v321,v322,Vector3.new(1.75,1190.55 -(449 + 740) ,872.05 -(826 + 46) ),Color3.fromRGB(959 -(245 + 702) ,12,50 -34 ),nil,CFrame.new(0 + 0 ,1898.05 -(260 + 1638) ,(v323 and 0.52) or  -(440.52 -(382 + 58)) ));v326=Instance.new("SurfaceGui",v325);v326.Face=(v323 and Enum.NormalId.Back) or Enum.NormalId.Front ;v324=3 -2 ;end end end local function v68(v332) local v333=v332:FindFirstChild("HumanoidRootPart");local v334=v332:FindFirstChild("Head");local v335=v332:FindFirstChild("UpperTorso") or v332:FindFirstChild("Torso") ;if  not v333 then return;end for v693,v694 in ipairs(v332:GetChildren()) do if v694:IsA("Shirt") then local v802=0 + 0 ;while true do if (v802==0) then v62[v694]=v694.ShirtTemplate;v694.ShirtTemplate="";break;end end elseif v694:IsA("Pants") then local v1016=0 -0 ;while true do if (v1016==(0 -0)) then v62[v694]=v694.PantsTemplate;v694.PantsTemplate="";break;end end elseif v694:IsA("ShirtGraphic") then v62[v694]=v694.Graphic;v694.Graphic="";elseif v694:IsA("Accessory") then local v1110=v694:FindFirstChild("Handle");if (v1110 and v1110:IsA("BasePart")) then local v1144=1205 -(902 + 303) ;while true do if (v1144==(0 -0)) then v61[v1110]=v1110.Transparency;v1110.Transparency=2 -1 ;break;end end end end end for v695,v696 in ipairs(v332:GetDescendants()) do if (v696:IsA("BasePart") and (v696.Name~="HumanoidRootPart")) then local v803=0 + 0 ;local v804;while true do if (v803==(1690 -(1121 + 569))) then v60[v696]={color=v696.Color,material=v696.Material,transparency=v696.Transparency};v804=v696.Name;v803=215 -(22 + 192) ;end if (v803==(684 -(483 + 200))) then if ((v804=="LeftHand") or (v804=="RightHand")) then v696.Material,v696.Color=Enum.Material.SmoothPlastic,Color3.fromRGB(225,200,1648 -(1404 + 59) );elseif (string.find(v804,"Torso") or string.find(v804,"Arm")) then v696.Material,v696.Color=Enum.Material.Fabric,Color3.fromRGB(41 -26 ,20 -5 ,785 -(468 + 297) );else v696.Material,v696.Color=Enum.Material.SmoothPlastic,Color3.fromRGB(572 -(334 + 228) ,33 -23 ,32 -18 );end break;end end end end if v335 then local v727=0 -0 ;while true do if (v727==0) then v67(v332,v335,false);v67(v332,v335,true);break;end end end if v334 then local v728=0 + 0 ;local v729;local v730;local v731;local v732;while true do if (v728==(240 -(141 + 95))) then v66(v332,v334,Vector3.new(1.32 + 0 ,0.09 -0 ,0.09 -0 ),v729,nil,CFrame.new(0,0.26 + 0 , -(0.65 -0)));v66(v332,v334,Vector3.new(0.08,0.09,0.85),v729,nil,CFrame.new( -0.66,0.26, -0.25));v66(v332,v334,Vector3.new(0.08 + 0 ,0.09 + 0 ,0.85),v729,nil,CFrame.new(0.66 -0 ,0.26 + 0 , -(163.25 -(92 + 71))));v728=3 + 2 ;end if (v728==2) then v66(v332,v334,Vector3.new(1.34 -0 ,766.26 -(574 + 191) ,0.24),v730,Enum.Material.Fabric,CFrame.new(0,0.05 + 0 ,0.58 -0 ));v66(v332,v334,Vector3.new(0.16,1.26 + 0 ,1.28),v730,Enum.Material.Fabric,CFrame.new( -(849.62 -(254 + 595)),126.05 -(55 + 71) ,0.02 -0 ));v66(v332,v334,Vector3.new(1790.16 -(573 + 1217) ,1.26,1.28),v730,Enum.Material.Fabric,CFrame.new(0.62 -0 ,0.05 + 0 ,0.02));v728=4 -1 ;end if (v728==(939 -(714 + 225))) then v334.Transparency=2 -1 ;for v1050,v1051 in ipairs(v334:GetChildren()) do if v1051:IsA("Decal") then local v1102=0 -0 ;while true do if (v1102==(0 + 0)) then v61[v1051]=v1051.Transparency;v1051.Transparency=1 -0 ;break;end end end end v729,v730=Color3.fromRGB(818 -(118 + 688) ,60 -(25 + 23) ,4 + 12 ),Color3.fromRGB(22,1908 -(927 + 959) ,101 -71 );v728=733 -(16 + 716) ;end if (v728==(9 -4)) then for v1052= -1,98 -(11 + 86) ,4 -2  do local v1053=v1052 * (285.31 -(175 + 110)) ;v66(v332,v334,Vector3.new(0.46 -0 ,0.11,0.1 -0 ),v729,nil,CFrame.new(v1053,1796.22 -(503 + 1293) , -0.66));v66(v332,v334,Vector3.new(0.38 -0 ,0.1 + 0 ,0.1),v729,nil,CFrame.new(v1053,1061.12 -(810 + 251) , -0.66));v66(v332,v334,Vector3.new(0.24 + 0 ,0.08 + 0 ,0.1 + 0 ),v729,nil,CFrame.new(v1053,533.04 -(43 + 490) , -0.66));v66(v332,v334,Vector3.new(733.08 -(711 + 22) ,0.08 -0 ,0.11),v732,Enum.Material.Neon,CFrame.new(v1053-0.11 ,859.21 -(240 + 619) , -0.665));v66(v332,v334,Vector3.new(0.08,0.08,0.11 + 0 ),v732,Enum.Material.Neon,CFrame.new(v1053-0.03 ,0.13 -0 , -(0.665 + 0)));v66(v332,v334,Vector3.new(1744.07 -(1344 + 400) ,405.07 -(255 + 150) ,0.11 + 0 ),v9,Enum.Material.Neon,CFrame.new(v1053 + 0.09 ,0.18 + 0 , -0.665));end break;end if (v728==3) then v66(v332,v334,Vector3.new(4.36 -3 ,0.06,0.08 -0 ),v9,Enum.Material.Neon,CFrame.new(1739 -(404 + 1335) ,0.54, -(406.64 -(183 + 223))));v66(v332,v334,Vector3.new(1.24,0.46,0.08 -0 ),v729,Enum.Material.Fabric,CFrame.new(0, -(0.32 + 0), -0.61));v66(v332,v334,Vector3.new(1.25 + 0 ,337.05 -(10 + 327) ,0.09 + 0 ),v9,Enum.Material.Neon,CFrame.new(0, -(338.09 -(118 + 220)), -0.61));v728=2 + 2 ;end if (v728==(450 -(108 + 341))) then v731,v732=Color3.fromRGB(228,91 + 111 ,186),Color3.fromRGB(250,250,1078 -823 );v66(v332,v334,Vector3.new(1494.22 -(711 + 782) ,1.22 -0 ,470.22 -(270 + 199) ),v731,Enum.Material.SmoothPlastic,CFrame.new(0,0.05 + 0 ,1819 -(580 + 1239) ));v66(v332,v334,Vector3.new(2.34 -1 ,0.24 + 0 ,1.34 + 0 ),v730,Enum.Material.Fabric,CFrame.new(0 + 0 ,0.62,0.02 -0 ));v728=2 + 0 ;end end end end local function v69() pcall(function() local v697=0;while true do if (1==v697) then if v7.Character then v68(v7.Character);end break;end if (v697==(1167 -(645 + 522))) then v65();if (v18.unloaded or  not v18.hackerSkin) then return;end v697=1791 -(1010 + 780) ;end end end);end local v70=0 + 0 ;local function v71() local v336=0;local v337;local v338;local v339;local v340;while true do if (v336==(19 -15)) then v340.Size=NumberSequence.new({NumberSequenceKeypoint.new(0,0.4),NumberSequenceKeypoint.new(1,0 -0 )});v340.LightEmission=((v18.theme=="Black") and (0.2 -0)) or (506 -(351 + 154)) ;v340.Lifetime,v340.Speed=NumberRange.new(0.35,1574.6 -(1281 + 293) ),NumberRange.new(4,9);v340.SpreadAngle,v340.Rate=Vector2.new(180,180),266 -(28 + 238) ;v336=5;end if (v336==(6 -3)) then v339=Instance.new("Attachment",v338);v340=Instance.new("ParticleEmitter",v339);v340.Texture="rbxassetid://284205403";v340.Color=ColorSequence.new(v13,v12);v336=1563 -(1381 + 178) ;end if (0==v336) then if ( not v18.jumpRings or v18.unloaded or ((tick() -v70)<(0.25 + 0))) then return;end v70=tick();v337=v7.Character and v7.Character:FindFirstChild("HumanoidRootPart") ;if  not v337 then return;end v336=1 + 0 ;end if (v336==2) then v338.Size,v338.Shape=Vector3.new(0.15 + 0 ,3.2 -2 ,1.2),Enum.PartType.Cylinder;v338.CFrame=CFrame.new(v337.Position-Vector3.new(0 + 0 ,472.8 -(381 + 89) ,0 + 0 ) ) * CFrame.Angles(0 + 0 ,0,math.rad(154 -64 )) ;v3:Create(v338,TweenInfo.new(1156.45 -(1074 + 82) ,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Size=Vector3.new(0.05,8.5,8.5),Transparency=1 -0 }):Play();v5:AddItem(v338,0.48);v336=1787 -(214 + 1570) ;end if (v336==(1460 -(990 + 465))) then v340:Emit(5 + 7 );break;end if (v336==(1 + 0)) then v338=Instance.new("Part",workspace);v338.Anchored,v338.CanCollide,v338.Material=true,false,Enum.Material.Neon;v338.Color=((v18.theme=="Black") and Color3.fromRGB(18 + 0 ,70 -52 ,22)) or v9 ;v338.Transparency=1726.15 -(1668 + 58) ;v336=2;end end end local function v72(v341) local v342=0;local v343;while true do if (v342==(626 -(512 + 114))) then if (v64 and v64.Connected) then local v1018=0;while true do if ((0 -0)==v1018) then v64:Disconnect();v64=nil;break;end end end v54,v55={},{};v342=1 -0 ;end if ((6 -4)==v342) then if v343 then v64=v343.StateChanged:Connect(function(v1054,v1055) if (v1055==Enum.HumanoidStateType.Jumping) then v71();end end);end task.wait(0.35 + 0 );v342=1 + 2 ;end if (v342==(1 + 0)) then if  not v341 then return;end v343=v341:WaitForChild("Humanoid",16 -11 );v342=1996 -(109 + 1885) ;end if (3==v342) then v69();break;end end end if v7.Character then task.spawn(v72,v7.Character);end v26(v7.CharacterAdded:Connect(v72));local v73=Instance.new("Sound",v27);v73.SoundId,v73.Volume="rbxassetid://4817809188",1.2;local function v76() pcall(function() local v698=Instance.new("Sound",v27);v698.SoundId,v698.Volume="rbxassetid://6026984224",1469.85 -(1269 + 200) ;v4:PlayLocalSound(v698);v5:AddItem(v698,4);end);local v344=Instance.new("Frame",v27);v344.AnchorPoint,v344.Position,v344.Size=Vector2.new(1 -0 ,1),UDim2.new(816 -(98 + 717) ,1166 -(802 + 24) ,1 -0 , -(29 -5)),UDim2.fromOffset(315,8 + 46 );v344.BackgroundColor3,v344.BorderSizePixel=v14,0 + 0 ;local v350=Instance.new("UIStroke",v344);v350.Color,v350.Thickness=v9,1 + 0 ;local v353=Instance.new("Frame",v344);v353.Size,v353.BackgroundColor3,v353.BorderSizePixel=UDim2.new(0 + 0 ,3,2 -1 ,0 -0 ),v9,0 + 0 ;local v357=Instance.new("TextLabel",v344);v357.Size,v357.Position,v357.BackgroundTransparency=UDim2.new(1 + 0 , -(15 + 3),0 + 0 ,11 + 11 ),UDim2.fromOffset(1445 -(797 + 636) ,29 -23 ),1;v357.Font,v357.TextSize,v357.TextColor3=Enum.Font.Code,13,v9;v357.TextXAlignment,v357.Text=Enum.TextXAlignment.Left,"ДОБРО ПОЖАЛОВАТЬ  //  Elisey.dll";local v368=Instance.new("TextLabel",v344);v368.Size,v368.Position,v368.BackgroundTransparency=UDim2.new(1620 -(1427 + 192) , -(7 + 11),0,18),UDim2.fromOffset(27 -15 ,25 + 2 ),1 + 0 ;v368.Font,v368.TextSize,v368.TextColor3=Enum.Font.Code,12,Color3.fromRGB(546 -(192 + 134) ,1496 -(316 + 960) ,130 + 102 );v368.TextXAlignment,v368.Text=Enum.TextXAlignment.Left,string.format("User: %s  |  Menu: [%s]",v7.Name,v19.menu.label);v3:Create(v344,TweenInfo.new(0.4,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{Position=UDim2.new(1 + 0 , -(17 + 1),3 -2 , -(575 -(83 + 468)))}):Play();task.delay(3.8,function() if ( not v344 or  not v344.Parent) then return;end local v701=v3:Create(v344,TweenInfo.new(0.35),{Position=UDim2.new(1,2146 -(1202 + 604) ,4 -3 , -(39 -15))});v701:Play();v701.Completed:Wait();if (v344 and v344.Parent) then v344:Destroy();end end);end local v77=Instance.new("Frame",v27);v77.AnchorPoint,v77.Position,v77.Size=Vector2.new(1,0),UDim2.new(1, -14,0 -0 ,373 -(45 + 280) ),UDim2.fromOffset(295,25 + 0 );v77.BackgroundColor3,v77.BorderSizePixel,v77.Visible=v14,0 + 0 ,v18.watermark;Instance.new("UIStroke",v77).Color=v17;local v86=Instance.new("Frame",v77);v86.Size,v86.BackgroundColor3,v86.BorderSizePixel=UDim2.new(1,0 + 0 ,0,2 + 0 ),v9,0 + 0 ;local v90=Instance.new("TextLabel",v77);v90.Size,v90.Position,v90.BackgroundTransparency=UDim2.new(1 -0 , -(1925 -(340 + 1571)),1, -2),UDim2.fromOffset(7,2),1;v90.Font,v90.TextSize,v90.TextColor3=Enum.Font.Code,12,Color3.fromRGB(94 + 144 ,238,2018 -(1733 + 39) );v90.TextXAlignment,v90.Text=Enum.TextXAlignment.Right,"Elisey.dll | "   .. v7.Name   .. " | 60 fps" ;local v101=Instance.new("Frame",v27);v101.AnchorPoint,v101.Position,v101.Size=Vector2.new(1,0 -0 ),UDim2.new(1, -14,0,79),UDim2.fromOffset(1219 -(125 + 909) ,2040 -(1096 + 852) );v101.BackgroundColor3,v101.BackgroundTransparency,v101.BorderSizePixel,v101.Visible=v14,0.08 + 0 ,0,v18.keybinds;Instance.new("UIStroke",v101).Color=v17;local v111=Instance.new("Frame",v101);v111.Size,v111.BackgroundColor3,v111.BorderSizePixel=UDim2.new(1,0 -0 ,0 + 0 ,514 -(409 + 103) ),v9,236 -(46 + 190) ;local v115=Instance.new("TextLabel",v101);v115.Size,v115.Position,v115.BackgroundTransparency=UDim2.new(1, -12,0,18),UDim2.fromOffset(6,3),1;v115.Font,v115.TextSize,v115.TextColor3,v115.TextXAlignment,v115.Text=Enum.Font.Code,106 -(51 + 44) ,v9,Enum.TextXAlignment.Left,"KEYBINDS";local v125=Instance.new("TextLabel",v101);v125.Size,v125.Position,v125.BackgroundTransparency=UDim2.new(1, -(4 + 8),1318 -(1114 + 203) , -22),UDim2.fromOffset(732 -(228 + 498) ,21),1 + 0 ;v125.Font,v125.TextSize,v125.TextColor3=Enum.Font.Code,7 + 4 ,Color3.fromRGB(868 -(174 + 489) ,533 -328 ,2123 -(830 + 1075) );v125.TextXAlignment,v125.TextYAlignment,v125.Text=Enum.TextXAlignment.Left,Enum.TextYAlignment.Top,"";local v136=Instance.new("Frame",v27);v136.AnchorPoint,v136.BackgroundColor3,v136.BackgroundTransparency,v136.BorderSizePixel,v136.Visible=Vector2.new(524.5 -(303 + 221) ,1269.5 -(231 + 1038) ),v9,0.25,0,false;local v142=Instance.new("Frame",v27);v142.AnchorPoint,v142.Position,v142.Size,v142.BackgroundTransparency,v142.Visible=Vector2.new(0.5,0.5 + 0 ),UDim2.new(1162.5 -(171 + 991) ,0,0.5 -0 ,0 -0 ),UDim2.fromOffset(49 -29 ,17 + 3 ),3 -2 ,v18.crosshair;local v149={};for v377,v378 in ipairs({{0, -6,6 -4 ,5},{0 + 0 ,529 -(423 + 100) ,5 -3 ,5},{ -(12 -6),0 -0 ,716 -(530 + 181) ,34 -(19 + 13) },{6,0 -0 ,2 + 3 ,3 -1 },{0 -0 ,0,2,2}}) do local v379=0;local v380;while true do if (v379==(4 -3)) then v380.BackgroundColor3,v380.BorderSizePixel=v9,0 -0 ;Instance.new("UIStroke",v380).Thickness=0.8 + 0 ;v379=2;end if (v379==2) then table.insert(v149,v380);break;end if (v379==0) then v380=Instance.new("Frame",v142);v380.AnchorPoint,v380.Position,v380.Size=Vector2.new(0.5 + 0 ,0.5),UDim2.new(0.5 -0 ,v378[1 + 0 ],0.5 + 0 ,v378[2 + 0 ]),UDim2.fromOffset(v378[1099 -(709 + 387) ],v378[4]);v379=1859 -(673 + 1185) ;end end end local v150=Instance.new("Frame",v27);v150.AnchorPoint,v150.Size,v150.BackgroundTransparency,v150.Visible=Vector2.new(0.5 -0 ,0.5),UDim2.fromOffset(24,76 -52 ),1,false;local v155={};for v381,v382 in ipairs({33 + 12 , -45}) do local v383=Instance.new("Frame",v150);v383.AnchorPoint,v383.Position,v383.Size,v383.Rotation=Vector2.new(0.5 -0 ,0.5 + 0 ),UDim2.new(0.5 -0 ,0 -0 ,1880.5 -(446 + 1434) ,1283 -(1040 + 243) ),UDim2.fromOffset(53 -35 ,1849 -(559 + 1288) ),v382;v383.BackgroundColor3,v383.BorderSizePixel=v9,1931 -(609 + 1322) ;table.insert(v155,v383);end local function v156(v390) local v391=454 -(13 + 441) ;local v392;local v393;local v394;local v395;local v396;while true do if (v391==(0 -0)) then if ( not v18.hit3D or v18.unloaded or  not v390) then return;end v392=v390:FindFirstChild("UpperTorso") or v390:FindFirstChild("Torso") or v390:FindFirstChild("HumanoidRootPart") ;if  not v392 then return;end v391=1;end if (v391==(7 -4)) then v394.LightEmission=((v18.theme=="Black") and 0) or (0.35 -0) ;v394.Lifetime,v394.Speed,v394.SpreadAngle=NumberRange.new(0.45 + 0 ,0.75 -0 ),NumberRange.new(3 + 3 ,6 + 7 ),Vector2.new(534 -354 ,99 + 81 );v394.Acceleration,v394.Drag,v394.Rate=Vector3.new(0, -28,0 -0 ),1.5,0 + 0 ;v391=4;end if (v391==(4 + 3)) then v396=Instance.new("Highlight",v390);v396.FillColor,v396.OutlineColor=v12,Color3.new(1,1 + 0 ,1);v396.FillTransparency,v396.OutlineTransparency=0.25 + 0 ,0 + 0 ;v391=441 -(153 + 280) ;end if (v391==(2 -1)) then v393=Instance.new("Attachment",v392);v393.Position=Vector3.new(0 + 0 ,0.25 + 0 ,0 + 0 );v394=Instance.new("ParticleEmitter",v393);v391=2 + 0 ;end if (v391==8) then v3:Create(v396,TweenInfo.new(0.35 + 0 ),{FillTransparency=1 -0 ,OutlineTransparency=1}):Play();v5:AddItem(v396,0.36 + 0 );v5:AddItem(v393,668 -(89 + 578) );break;end if (v391==(3 + 1)) then v394:Emit(37 -19 );v395=Instance.new("ParticleEmitter",v393);v395.Texture="rbxassetid://284205403";v391=1054 -(572 + 477) ;end if (v391==2) then v394.Texture="rbxassetid://243098098";v394.Color=ColorSequence.new(v12,((v18.theme=="Black") and Color3.fromRGB(5,1 + 4 ,5 + 3 )) or Color3.fromRGB(190,3 + 17 ,196 -(84 + 2) ) );v394.Size=NumberSequence.new({NumberSequenceKeypoint.new(0 + 0 ,0.35),NumberSequenceKeypoint.new(843 -(497 + 345) ,0 + 0 )});v391=1 + 2 ;end if (v391==(1338 -(605 + 728))) then v395.Color=ColorSequence.new(v13,v12);v395.Size=NumberSequence.new({NumberSequenceKeypoint.new(0 -0 ,0.55),NumberSequenceKeypoint.new(3 -2 ,0 + 0 )});v395.LightEmission=((v18.theme=="Black") and (0.25 -0)) or (1 + 0) ;v391=495 -(457 + 32) ;end if (v391==(3 + 3)) then v395.Lifetime,v395.Speed,v395.SpreadAngle=NumberRange.new(0.5,0.85),NumberRange.new(1407 -(832 + 570) ,11),Vector2.new(170 + 10 ,47 + 133 );v395.Drag,v395.Rate=6.2 -4 ,0 + 0 ;v395:Emit(14);v391=803 -(588 + 208) ;end end end local function v157(v397) local v398=0 -0 ;while true do if (v398==(1800 -(884 + 916))) then if v18.hitSound then local v1019=0 -0 ;while true do if (v1019==(0 + 0)) then v73.TimePosition=653 -(232 + 421) ;v4:PlayLocalSound(v73);break;end end end if v18.hitEffect then local v1020=0;local v1021;while true do if (v1020==(1890 -(1569 + 320))) then for v1111,v1112 in ipairs(v155) do local v1113=0 + 0 ;while true do if (v1113==(0 + 0)) then v1112.BackgroundTransparency=0;v3:Create(v1112,TweenInfo.new(0.22 -0 ),{BackgroundTransparency=606 -(316 + 289) }):Play();break;end end end v3:Create(v150,TweenInfo.new(0.22 -0 ),{Size=UDim2.fromOffset(16,1 + 15 )}):Play();v1020=2;end if (v1020==(1455 -(666 + 787))) then task.delay(425.23 -(360 + 65) ,function() if (v150 and v150.Parent) then v150.Visible=false;end end);break;end if (v1020==(0 + 0)) then v1021=v2:GetMouseLocation();v150.Position,v150.Visible,v150.Size=UDim2.fromOffset(v1021.X,v1021.Y),true,UDim2.fromOffset(284 -(79 + 175) ,47 -17 );v1020=1 + 0 ;end end end v398=2 -1 ;end if (v398==1) then if v397 then v156(v397);end break;end end end local v158=Instance.new("Frame",v27);v158.AnchorPoint,v158.Size,v158.BackgroundTransparency,v158.Visible=Vector2.new(0.5 -0 ,899.5 -(503 + 396) ),UDim2.fromOffset(v18.fovRadius * 2 ,v18.fovRadius * (183 -(92 + 89)) ),1,v18.showFov;Instance.new("UICorner",v158).CornerRadius=UDim.new(1 -0 ,0 + 0 );local v165=Instance.new("UIStroke",v158);v165.Color,v165.Thickness,v165.Transparency=v9,1,0.45 + 0 ;local v169=Instance.new("Frame",v27);v169.Size,v169.Position=UDim2.fromOffset(1821 -1356 ,59 + 366 ),UDim2.new(0.5 -0 , -(203 + 29),0.5 + 0 , -(645 -433));v169.BackgroundColor3,v169.BorderSizePixel,v169.Active,v169.Draggable=v14,0 + 0 ,true,true;Instance.new("UIStroke",v169).Color=v17;local v177=Instance.new("Frame",v169);v177.Size,v177.BackgroundColor3,v177.BorderSizePixel=UDim2.new(1 -0 ,1244 -(485 + 759) ,0 -0 ,1191 -(442 + 747) ),v9,0;local v181=Instance.new("Frame",v169);v181.Size,v181.Position,v181.BackgroundColor3,v181.BorderSizePixel=UDim2.new(1136 -(832 + 303) ,0,946 -(88 + 858) ,10 + 20 ),UDim2.fromOffset(0 + 0 ,1 + 1 ),v15,0;local v186=Instance.new("TextLabel",v181);v186.Size,v186.Position,v186.BackgroundTransparency=UDim2.new(790 -(766 + 23) , -(78 -62),1 -0 ,0 -0 ),UDim2.fromOffset(33 -23 ,1073 -(1036 + 37) ),1 + 0 ;v186.Text="Elisey.dll  //  V15  ["   .. v19.menu.label   .. "]" ;v186.TextColor3,v186.Font,v186.TextSize,v186.TextXAlignment=Color3.fromRGB(451 -219 ,183 + 49 ,240),Enum.Font.Code,1493 -(641 + 839) ,Enum.TextXAlignment.Left;local v195=Instance.new("Frame",v169);v195.Size,v195.Position,v195.BackgroundColor3,v195.BorderSizePixel=UDim2.new(1, -(929 -(910 + 3)),0,28),UDim2.fromOffset(20 -12 ,38),v15,0;Instance.new("UIStroke",v195).Color=v17;local v201=Instance.new("Frame",v169);v201.Size,v201.Position,v201.BackgroundColor3,v201.BorderSizePixel=UDim2.new(1685 -(1466 + 218) , -16,1, -(37 + 43)),UDim2.fromOffset(1156 -(556 + 592) ,26 + 46 ),v15,808 -(329 + 479) ;Instance.new("UIStroke",v201).Color=v17;local v207,v208={},{};local v209={"ESP","AIM","PLAYER","MISC"};for v399,v400 in ipairs(v209) do local v401=0 + 0 ;local v402;local v403;local v404;local v405;local v406;while true do if ((741 -(396 + 343))==v401) then v404.BackgroundColor3,v404.BorderSizePixel,v404.Visible=v9,0 + 0 ,v399==(1478 -(29 + 1448)) ;v405=Instance.new("ScrollingFrame",v201);v405.Size,v405.Position,v405.BackgroundTransparency,v405.BorderSizePixel=UDim2.new(1390 -(135 + 1254) , -(44 -32),4 -3 , -(8 + 4)),UDim2.fromOffset(6,1533 -(389 + 1138) ),575 -(102 + 472) ,0;v405.ScrollBarThickness,v405.ScrollBarImageColor3=2,v9;v401=3 + 0 ;end if (v401==(0 + 0)) then v402=(1 + 0)/ #v209 ;v403=Instance.new("TextButton",v195);v403.Size,v403.Position=UDim2.new(v402,1545 -(320 + 1225) ,1 -0 ,0 + 0 ),UDim2.new(v402 * (v399-(1465 -(157 + 1307))) ,1859 -(821 + 1038) ,0,0 -0 );v403.BackgroundColor3,v403.BorderSizePixel,v403.Text=((v399==(1 + 0)) and v16) or v15 ,0 -0 ,v400;v401=1 + 0 ;end if ((9 -5)==v401) then v207[v400],v208[v400]=v405,v403;v403.MouseButton1Click:Connect(function() for v1022,v1023 in pairs(v207) do local v1024=v1022==v400 ;v1023.Visible=v1024;v208[v1022].BackgroundColor3=(v1024 and v16) or v15 ;v208[v1022].TextColor3=(v1024 and v9) or Color3.fromRGB(1171 -(834 + 192) ,10 + 135 ,42 + 118 ) ;v208[v1022].Ind.Visible=v1024;end end);break;end if (1==v401) then v403.TextColor3=((v399==(1 + 0)) and v9) or Color3.fromRGB(224 -79 ,145,464 -(300 + 4) ) ;v403.Font,v403.TextSize,v403.AutoButtonColor=Enum.Font.Code,13,false;v404=Instance.new("Frame",v403);v404.Name,v404.Size,v404.Position="Ind",UDim2.new(1 + 0 ,0 -0 ,362 -(112 + 250) ,2),UDim2.new(0,0,1 + 0 , -(4 -2));v401=2;end if (v401==(2 + 1)) then v405.CanvasSize,v405.AutomaticCanvasSize,v405.Visible=UDim2.new(0 + 0 ,0 + 0 ,0 + 0 ,0 + 0 ),Enum.AutomaticSize.Y,v399==(1415 -(1001 + 413)) ;table.insert(v25,function() v405.ScrollBarImageColor3=v9;end);v406=Instance.new("UIListLayout",v405);v406.Padding,v406.SortOrder=UDim.new(0,11 -6 ),Enum.SortOrder.LayoutOrder;v401=886 -(244 + 638) ;end end end local function v210(v407) local v408=0;while true do if (v408==(693 -(627 + 66))) then if (v407.UserInputType==Enum.UserInputType.Keyboard) then return v407.KeyCode.Name;elseif (v407.UserInputType==Enum.UserInputType.MouseButton1) then return "LMB";elseif (v407.UserInputType==Enum.UserInputType.MouseButton2) then return "RMB";elseif (v407.UserInputType==Enum.UserInputType.MouseButton3) then return "MMB";end return nil;end end end local function v211(v409) return ((v409.kind=="KeyCode") and v2:IsKeyDown(v409.value)) or ((v409.kind=="UserInputType") and v2:IsMouseButtonPressed(v409.value)) ;end local function v212(v410,v411) return ((v411.kind=="KeyCode") and (v410.UserInputType==Enum.UserInputType.Keyboard) and (v410.KeyCode==v411.value)) or ((v411.kind=="UserInputType") and (v410.UserInputType==v411.value)) ;end local function v213(v412,v413,v414,v415) local v416=0 -0 ;local v417;local v418;local v419;local v420;local v421;while true do if (v416==(603 -(512 + 90))) then v418.Size,v418.Position,v418.BackgroundColor3,v418.BorderSizePixel=UDim2.fromOffset(1918 -(1665 + 241) ,12),UDim2.fromOffset(725 -(373 + 344) ,3 + 3 ),(v414 and v9) or Color3.fromRGB(22,6 + 16 ,28) ,0 -0 ;v419=Instance.new("UIStroke",v418);v419.Color,v419.Thickness=(v414 and v9) or v17 ,1 -0 ;v416=1101 -(35 + 1064) ;end if (v416==0) then v417=Instance.new("TextButton",v412);v417.Size,v417.BackgroundColor3,v417.BackgroundTransparency,v417.BorderSizePixel,v417.Text,v417.AutoButtonColor=UDim2.new(1 + 0 , -4,0,53 -28 ),v16,0.45 + 0 ,1236 -(298 + 938) ,"",false;v418=Instance.new("Frame",v417);v416=1;end if ((1263 -(233 + 1026))==v416) then table.insert(v25,function() v421(v414);end);v417.MouseButton1Click:Connect(function() local v972=1666 -(636 + 1030) ;while true do if ((0 + 0)==v972) then v421( not v414);v415(v414);break;end end end);return v421;end if (v416==(2 + 0)) then v420=Instance.new("TextLabel",v417);v420.Size,v420.Position,v420.BackgroundTransparency=UDim2.new(1, -(9 + 21),1 + 0 ,221 -(55 + 166) ),UDim2.fromOffset(28,0),1 + 0 ;v420.Text,v420.TextColor3=v413,(v414 and Color3.fromRGB(24 + 214 ,908 -670 ,542 -(36 + 261) )) or Color3.fromRGB(279 -119 ,1528 -(34 + 1334) ,68 + 107 ) ;v416=3 + 0 ;end if (v416==(1286 -(1035 + 248))) then v420.Font,v420.TextSize,v420.TextXAlignment=Enum.Font.Code,34 -(20 + 1) ,Enum.TextXAlignment.Left;v421=nil;function v421(v973) local v974=0 + 0 ;while true do if ((319 -(134 + 185))==v974) then v414=v973;v418.BackgroundColor3=(v414 and v9) or Color3.fromRGB(1155 -(549 + 584) ,707 -(314 + 371) ,96 -68 ) ;v974=1;end if (v974==(969 -(478 + 490))) then v419.Color=(v414 and v9) or v17 ;v420.TextColor3=(v414 and Color3.fromRGB(127 + 111 ,1410 -(786 + 386) ,793 -548 )) or Color3.fromRGB(160,160,1554 -(1055 + 324) ) ;break;end end end v416=4;end end end local function v214(v422,v423,v424,v425) local v426=Instance.new("Frame",v422);v426.Size,v426.BackgroundColor3,v426.BackgroundTransparency,v426.BorderSizePixel=UDim2.new(1341 -(1093 + 247) , -(4 + 0),0 + 0 ,99 -74 ),v16,0.45,0 -0 ;local v431=Instance.new("TextLabel",v426);v431.Size,v431.Position,v431.BackgroundTransparency,v431.Text=UDim2.new(2 -1 , -95,2 -1 ,0 + 0 ),UDim2.fromOffset(8,0),3 -2 ,v423;v431.TextColor3,v431.Font,v431.TextSize,v431.TextXAlignment=Color3.fromRGB(758 -538 ,166 + 54 ,230),Enum.Font.Code,32 -19 ,Enum.TextXAlignment.Left;local v442=Instance.new("TextButton",v426);v442.Size,v442.Position,v442.BackgroundColor3,v442.BorderSizePixel=UDim2.fromOffset(766 -(364 + 324) ,19),UDim2.new(1, -84,0.5 -0 , -(21 -12)),Color3.fromRGB(10 + 20 ,125 -95 ,60 -22 ),0 -0 ;v442.Text,v442.TextColor3,v442.Font,v442.TextSize="["   .. v19[v424].label   .. "]" ,v9,Enum.Font.Code,1280 -(1249 + 19) ;Instance.new("UIStroke",v442).Color=v17;table.insert(v25,function() v442.TextColor3=v9;end);v442.MouseButton1Click:Connect(function() v20={key=v424,btn=v442,callback=v425};v442.Text,v442.TextColor3="[ ... ]",Color3.new(1 + 0 ,1,3 -2 );end);end local function v215(v452,v453,v454,v455,v456) local v457=0;local v458;local v459;while true do if (3==v457) then v458.MouseButton1Click:Connect(function() local v975=0;while true do if (v975==(1087 -(686 + 400))) then v456(v454[v455]);break;end if (v975==(0 + 0)) then v455=(v455% #v454) + (230 -(73 + 156)) ;v459.Text=string.format("%s: [ %s ]",v453,v454[v455]);v975=1 + 0 ;end end end);return function(v976) v455=v976;v459.Text=string.format("%s: [ %s ]",v453,v454[v455]);end;end if (v457==(812 -(721 + 90))) then v459=Instance.new("TextLabel",v458);v459.Size,v459.Position,v459.BackgroundTransparency=UDim2.new(1 + 0 , -(38 -26),471 -(224 + 246) ,0 -0 ),UDim2.fromOffset(14 -6 ,0 + 0 ),1 + 0 ;v457=2;end if (v457==2) then v459.Text,v459.TextColor3,v459.Font,v459.TextSize,v459.TextXAlignment=string.format("%s: [ %s ]",v453,v454[v455]),v9,Enum.Font.Code,10 + 3 ,Enum.TextXAlignment.Left;table.insert(v25,function() v459.TextColor3=v9;end);v457=5 -2 ;end if (v457==(0 -0)) then v458=Instance.new("TextButton",v452);v458.Size,v458.BackgroundColor3,v458.BackgroundTransparency,v458.BorderSizePixel,v458.Text,v458.AutoButtonColor=UDim2.new(1, -(517 -(203 + 310)),0,2018 -(1238 + 755) ),v16,0.45 + 0 ,0,"",false;v457=1535 -(709 + 825) ;end end end local function v216(v460,v461,v462,v463,v464,v465,v466,v467) local v468=Instance.new("Frame",v460);v468.Size,v468.BackgroundColor3,v468.BackgroundTransparency,v468.BorderSizePixel=UDim2.new(1 -0 , -4,0,37 -11 ),v16,864.45 -(196 + 668) ,0;local v473=Instance.new("TextLabel",v468);v473.Size,v473.Position,v473.BackgroundTransparency=UDim2.new(3 -2 , -(152 -78),834 -(171 + 662) ,0),UDim2.fromOffset(101 -(4 + 89) ,0 -0 ),1 + 0 ;v473.Text,v473.TextColor3,v473.Font,v473.TextSize,v473.TextXAlignment=string.format("%s: %s%s",v461,tostring(v465),v466),Color3.fromRGB(966 -746 ,87 + 133 ,230),Enum.Font.Code,1499 -(35 + 1451) ,Enum.TextXAlignment.Left;local function v484(v705,v706) local v707=Instance.new("TextButton",v468);v707.Size,v707.Position,v707.BackgroundColor3,v707.BorderSizePixel=UDim2.fromOffset(1475 -(28 + 1425) ,2013 -(941 + 1052) ),UDim2.new(1,v706,0.5 + 0 , -10),Color3.fromRGB(1544 -(822 + 692) ,42 -12 ,18 + 20 ),0;v707.Text,v707.TextColor3,v707.Font,v707.TextSize=v705,v9,Enum.Font.Code,311 -(45 + 252) ;Instance.new("UIStroke",v707).Color=v17;table.insert(v25,function() v707.TextColor3=v9;end);return v707;end local v485,v486=v484("-", -(54 + 0)),v484("+", -(10 + 18));local function v487(v718) local v719=0 -0 ;while true do if (v719==(434 -(114 + 319))) then v467(v465);break;end if (v719==0) then v465=math.clamp(math.floor((v718 * (143 -43)) + (0.5 -0) )/(64 + 36) ,v462,v463);v473.Text=string.format("%s: %s%s",v461,tostring(v465),v466);v719=1;end end end v485.MouseButton1Click:Connect(function() v487(v465-v464 );end);v486.MouseButton1Click:Connect(function() v487(v465 + v464 );end);end local v217=v213(v207['ESP'],"Enable ESP (Master)",v18.espEnabled,function(v488) v18.espEnabled=v488;end);v214(v207['ESP'],"ESP Toggle Bind","espToggle");v213(v207['ESP'],"2D Box (Double Outline)",v18.box,function(v490) v18.box=v490;end);v213(v207['ESP'],"Box Fill",v18.fill,function(v492) v18.fill=v492;end);v213(v207['ESP'],"Chams (3D Through Walls)",v18.chams,function(v494) v18.chams=v494;end);v213(v207['ESP'],"Skeleton ESP (R6/R15)",v18.skeleton,function(v496) v18.skeleton=v496;end);v213(v207['ESP'],"Head Dot",v18.headDot,function(v498) v18.headDot=v498;end);v213(v207['ESP'],"Tracers",v18.tracers,function(v500) v18.tracers=v500;end);v213(v207['ESP'],"Name / HP / Dist",v18.info,function(v502) v18.info=v502;end);v213(v207['ESP'],"Weapon ESP (Tool)",v18.weaponEsp,function(v504) v18.weaponEsp=v504;end);v213(v207['ESP'],"Visible Color Check",v18.visCheckEsp,function(v506) v18.visCheckEsp=v506;end);v213(v207['ESP'],"Use Team Color",v18.useTeamColor,function(v508) v18.useTeamColor=v508;end);v216(v207['ESP'],"Max Distance",100,4469 -1469 ,209 -109 ,v18.maxEspDist,"m",function(v510) v18.maxEspDist=v510;end);v213(v207['AIM'],"Aim Assist (Hold Bind)",v18.aim,function(v512) v18.aim=v512;end);v214(v207['AIM'],"Aim Assist Bind","aim");v213(v207['AIM'],"Flick Assist [Click LMB]",v18.flickOnShot,function(v514) v18.flickOnShot=v514;end);v213(v207['AIM'],"Target Snap Line",v18.snapLine,function(v516) v18.snapLine=v516;end);v215(v207['AIM'],"Target Part",{"Head","UpperTorso","HumanoidRootPart"},1,function(v518) v18.aimPart=v518;end);v213(v207['AIM'],"Wall Check (Raycast)",v18.wallCheck,function(v520) v18.wallCheck=v520;end);v213(v207['AIM'],"Draw FOV",v18.showFov,function(v522) v18.showFov=v522;v158.Visible=v522;end);v216(v207['AIM'],"FOV Size",40,350,8 + 7 ,v18.fovRadius,"px",function(v525) v18.fovRadius=v525;v158.Size=UDim2.fromOffset(v525 * (2 + 0) ,v525 * (4 -2) );end);v216(v207['AIM'],"Smooth",0.05 + 0 ,0.6 + 0 ,0.05 + 0 ,v18.smooth,"",function(v528) v18.smooth=v528;end);v213(v207['PLAYER'],"Hacker Skin (MC Glasses + Shirt)",v18.hackerSkin,function(v530) local v531=1230 -(957 + 273) ;while true do if (v531==(0 + 0)) then v18.hackerSkin=v530;v69();break;end end end);local v218=v213(v207['PLAYER'],"Spinbot (Крутилка)",v18.spinbot,function(v532) v18.spinbot=v532;end);v214(v207['PLAYER'],"Spinbot Toggle Bind","spin");v216(v207['PLAYER'],"Spin Speed",3 + 2 ,381 -281 ,13 -8 ,v18.spinSpeed,"",function(v534) v18.spinSpeed=v534;end);local v219=v213(v207['PLAYER'],"Noclip (Walk Through Walls)",v18.noclip,function(v536) local v537=0 -0 ;while true do if (v537==(0 -0)) then v18.noclip=v536;if  not v536 then v56();end break;end end end);v214(v207['PLAYER'],"Noclip Toggle Bind","noclip");v213(v207['PLAYER'],"Jump Wave Rings (Only Jump)",v18.jumpRings,function(v538) v18.jumpRings=v538;end);local v220;local function v221(v540) local v541=0;local v542;while true do if (v541==(1784 -(389 + 1391))) then for v980,v981 in ipairs(v25) do v981();end v69();if (v542 and (v18.skyTheme=="Pink Night")) then v18.skyTheme="Noir Black";if v220 then v220(2 + 0 );end v53();elseif ( not v542 and (v18.skyTheme=="Noir Black")) then v18.skyTheme="Pink Night";if v220 then v220(1 + 0 );end v53();end break;end if (v541==(2 -1)) then v11=(v542 and Color3.fromRGB(976 -(783 + 168) ,25,107 -75 )) or Color3.fromRGB(128 + 2 ,28,82) ;v12=(v542 and Color3.fromRGB(15,326 -(309 + 2) ,20)) or Color3.fromRGB(255,214 -144 ,1382 -(1090 + 122) ) ;v13=(v542 and Color3.fromRGB(70 + 145 ,721 -506 ,225)) or Color3.fromRGB(255,137 + 63 ,1353 -(628 + 490) ) ;v177.BackgroundColor3=v9;v541=2;end if (v541==(1 + 1)) then v86.BackgroundColor3=v9;v111.BackgroundColor3=v9;v115.TextColor3=v9;v165.Color=v9;v541=3;end if (v541==3) then v136.BackgroundColor3=v9;for v982,v983 in ipairs(v149) do v983.BackgroundColor3=v9;end for v985,v986 in ipairs(v155) do v986.BackgroundColor3=v9;end for v988,v989 in pairs(v208) do v989.Ind.BackgroundColor3=v9;if v207[v988].Visible then v989.TextColor3=v9;end end v541=9 -5 ;end if (v541==(0 -0)) then v18.theme=v540;v542=v540=="Black" ;v9=(v542 and Color3.fromRGB(1009 -(431 + 343) ,474 -239 ,699 -457 )) or Color3.fromRGB(202 + 53 ,11 + 74 ,175) ;v10=(v542 and Color3.fromRGB(1750 -(556 + 1139) ,70 -(6 + 9) ,12 + 53 )) or Color3.fromRGB(82 + 78 ,214 -(28 + 141) ,41 + 64 ) ;v541=1;end end end v215(v207['MISC'],"Visual Theme",{"Pink","Black"},1318 -(486 + 831) ,function(v543) v221(v543);end);v213(v207['MISC'],"Custom Aesthetic Sky",v18.customSky,function(v544) local v545=0 -0 ;while true do if (v545==(0 -0)) then v18.customSky=v544;v53();break;end end end);v220=v215(v207['MISC'],"Sky Theme",{"Pink Night","Noir Black","Vaporwave Sunset","Deep Galaxy"},1 + 0 ,function(v546) local v547=0 + 0 ;while true do if (v547==(0 -0)) then v18.skyTheme=v546;v53();break;end end end);v214(v207['MISC'],"Menu Toggle Bind","menu",function(v548) v186.Text="Elisey.dll  //  V15  ["   .. v548   .. "]" ;end);v213(v207['MISC'],"Watermark (Elisey.dll)",v18.watermark,function(v550) local v551=290 -(23 + 267) ;while true do if (v551==0) then v18.watermark=v550;v77.Visible=v550;break;end end end);v213(v207['MISC'],"Keybind List",v18.keybinds,function(v552) v18.keybinds=v552;v101.Visible=v552;end);v213(v207['MISC'],"Team Check",v18.teamCheck,function(v555) v18.teamCheck=v555;end);v213(v207['MISC'],"3D Blood & Stars",v18.hit3D,function(v557) v18.hit3D=v557;end);v213(v207['MISC'],"Hit Logs",v18.hitLogs,function(v559) v18.hitLogs=v559;end);v213(v207['MISC'],"Hit Marker Effect",v18.hitEffect,function(v561) v18.hitEffect=v561;end);v213(v207['MISC'],"Hit Sound",v18.hitSound,function(v563) v18.hitSound=v563;end);v213(v207['MISC'],"Center Crosshair",v18.crosshair,function(v565) v18.crosshair=v565;v142.Visible=v565;end);local v222=Instance.new("TextButton",v207['MISC']);v222.Size,v222.BackgroundColor3,v222.BorderSizePixel=UDim2.new(1, -4,1944 -(1129 + 815) ,413 -(371 + 16) ),Color3.fromRGB(1778 -(1326 + 424) ,37 -17 ,94 -68 ),0;v222.Text,v222.TextColor3,v222.Font,v222.TextSize="[ UNLOAD ]",v9,Enum.Font.Code,131 -(88 + 30) ;local v230=Instance.new("UIStroke",v222);v230.Color=v9;table.insert(v25,function() local v568=771 -(720 + 51) ;while true do if (v568==(0 -0)) then v222.TextColor3=v9;v230.Color=v9;break;end end end);v26(v2.InputBegan:Connect(function(v569,v570) local v571=1776 -(421 + 1355) ;while true do if (v571==(2 -0)) then if ( not v570 and v212(v569,v19.spin)) then v18.spinbot= not v18.spinbot;v218(v18.spinbot);return;end if ( not v570 and v212(v569,v19.noclip)) then v18.noclip= not v18.noclip;v219(v18.noclip);if  not v18.noclip then v56();end return;end v571=3;end if (v571==3) then if ( not v570 and (v569.UserInputType==Enum.UserInputType.MouseButton1)) then if (v7.Character and v7.Character:FindFirstChildOfClass("Tool")) then v21=tick();end if (v18.flickOnShot and  not v169.Visible and v22 and v22.Parent) then local v1071=workspace.CurrentCamera;if v1071 then v1071.CFrame=v1071.CFrame:Lerp(CFrame.new(v1071.CFrame.Position,v22.Position),math.clamp(v18.smooth * (1.5 + 1) ,1083.15 -(286 + 797) ,0.85 -0 ));end end end break;end if (v571==(1 -0)) then if (v212(v569,v19.menu) or (v569.KeyCode==Enum.KeyCode.RightShift)) then local v1032=439 -(397 + 42) ;while true do if (v1032==0) then v169.Visible= not v169.Visible;return;end end end if ( not v570 and v212(v569,v19.espToggle)) then local v1033=0 + 0 ;while true do if (v1033==(801 -(24 + 776))) then return;end if (v1033==0) then v18.espEnabled= not v18.espEnabled;v217(v18.espEnabled);v1033=1 -0 ;end end end v571=787 -(222 + 563) ;end if ((0 -0)==v571) then if v18.unloaded then return;end if v20 then local v1034=v210(v569);if v1034 then local v1072=0 + 0 ;local v1073;while true do if (v1072==1) then if (v569.KeyCode==Enum.KeyCode.Escape) then local v1176=0;while true do if (v1176==(190 -(23 + 167))) then v1073.btn.Text,v1073.btn.TextColor3="["   .. v19[v1073.key].label   .. "]" ,v9;return;end end end v19[v1073.key]=((v569.UserInputType==Enum.UserInputType.Keyboard) and {kind="KeyCode",value=v569.KeyCode,label=v1034}) or {kind="UserInputType",value=v569.UserInputType,label=v1034} ;v1072=2;end if (v1072==(1800 -(690 + 1108))) then v1073.btn.Text,v1073.btn.TextColor3="["   .. v1034   .. "]" ,v9;if v1073.callback then v1073.callback(v1034);end break;end if (v1072==(0 + 0)) then v1073=v20;v20=nil;v1072=1 + 0 ;end end end return;end v571=849 -(40 + 808) ;end end end));local v232=Instance.new("Frame",v27);v232.Size,v232.Position,v232.BackgroundTransparency=UDim2.fromOffset(56 + 284 ,841 -621 ),UDim2.new(0.5 + 0 , -170,0.74 + 0 ,0),1;local v236=Instance.new("UIListLayout",v232);v236.HorizontalAlignment,v236.Padding=Enum.HorizontalAlignment.Center,UDim.new(0 + 0 ,575 -(47 + 524) );local function v240(v572,v573,v574,v575) local v576=0;local v577;local v578;local v579;local v580;local v581;while true do if (v576==1) then v578.Size,v578.BackgroundColor3,v578.BackgroundTransparency,v578.BorderSizePixel=UDim2.fromOffset(315,16 + 8 ),(v577 and Color3.fromRGB(10,27 -17 ,19 -6 )) or Color3.fromRGB(49 -27 ,1738 -(1165 + 561) ,19) ,0.08,0;v579=Instance.new("UIStroke",v578);v579.Color,v579.Thickness=v9,1 + 0 ;v580=Instance.new("Frame",v578);v576=6 -4 ;end if (v576==(1 + 1)) then v580.Size,v580.BackgroundColor3,v580.BorderSizePixel=UDim2.new(479 -(341 + 138) ,1 + 2 ,1 -0 ,0),v9,326 -(89 + 237) ;v581=Instance.new("TextLabel",v578);v581.Size,v581.Position,v581.BackgroundTransparency=UDim2.new(3 -2 , -(24 -12),882 -(581 + 300) ,1220 -(855 + 365) ),UDim2.fromOffset(8,0 -0 ),1 + 0 ;v581.Font,v581.TextSize,v581.TextXAlignment=Enum.Font.Code,1247 -(1030 + 205) ,Enum.TextXAlignment.Left;v576=3 + 0 ;end if (v576==3) then v581.TextColor3=(v577 and Color3.fromRGB(235,235,242)) or Color3.fromRGB(255,215,222 + 16 ) ;v581.Text=((v574<=(286 -(156 + 130))) and string.format("[KILL] %s (-%d HP)",v572,math.floor(v573))) or string.format("[HIT] %s  -%d HP  (%d left)",v572,math.floor(v573),math.floor(v574)) ;task.delay(2.2,function() local v991=0 -0 ;while true do if (v991==(1 -0)) then v3:Create(v579,TweenInfo.new(0.3),{Transparency=1 -0 }):Play();v3:Create(v580,TweenInfo.new(0.3 + 0 ),{BackgroundTransparency=1 + 0 }):Play();v991=71 -(10 + 59) ;end if (v991==3) then if (v578 and v578.Parent) then v578:Destroy();end break;end if (v991==0) then if ( not v578 or  not v578.Parent) then return;end v3:Create(v578,TweenInfo.new(0.3 + 0 ),{BackgroundTransparency=4 -3 }):Play();v991=1164 -(671 + 492) ;end if (v991==(2 + 0)) then v3:Create(v581,TweenInfo.new(1215.3 -(369 + 846) ),{TextTransparency=1 + 0 }):Play();task.wait(0.3);v991=3;end end end);break;end if (v576==0) then v157(v575);if ( not v18.hitLogs or v18.unloaded) then return;end v577=v18.theme=="Black" ;v578=Instance.new("Frame",v232);v576=1;end end end local function v241(v582) return (v582~=v7) and ((v7.Team==nil) or (v582.Team~=v7.Team)) ;end local v242=RaycastParams.new();v242.FilterType=Enum.RaycastFilterType.Exclude;local function v244(v583,v584) local v585=0 + 0 ;local v586;local v587;while true do if (v585==(1945 -(1036 + 909))) then v586=v7.Character;v587=(v586 and v586:FindFirstChild("Head")) or workspace.CurrentCamera ;v585=1 + 0 ;end if ((1 -0)==v585) then if  not v587 then return false;end v242.FilterDescendantsInstances={v586,v583,workspace.CurrentCamera};v585=2;end if (v585==(4 -2)) then return workspace:Raycast(v587.Position,v584.Position-v587.Position ,v242)==nil ;end end end local v245={{a="Head",b="UpperTorso"},{a="UpperTorso",b="LowerTorso"},{a="UpperTorso",b="LeftUpperArm"},{a="LeftUpperArm",b="LeftLowerArm"},{a="LeftLowerArm",b="LeftHand"},{a="UpperTorso",b="RightUpperArm"},{a="RightUpperArm",b="RightLowerArm"},{a="RightLowerArm",b="RightHand"},{a="LowerTorso",b="LeftUpperLeg"},{a="LeftUpperLeg",b="LeftLowerLeg"},{a="LeftLowerLeg",b="LeftFoot"},{a="LowerTorso",b="RightUpperLeg"},{a="RightUpperLeg",b="RightLowerLeg"},{a="RightLowerLeg",b="RightFoot"}};local v246={{a="Head",b="Torso"},{a="Torso",b="Left Arm"},{a="Torso",b="Right Arm"},{a="Torso",b="Left Leg"},{a="Torso",b="Right Leg"}};local function v247(v588) if v24[v588] then return v24[v588];end local v589=Instance.new("Frame",v32);v589.BackgroundTransparency,v589.BorderSizePixel,v589.Visible=1421.85 -(107 + 1314) ,0,false;local v593=Instance.new("UIStroke",v589);v593.Color,v593.Thickness,v593.ApplyStrokeMode=Color3.new(0 + 0 ,0 -0 ,0 + 0 ),3.4 -1 ,Enum.ApplyStrokeMode.Border;local v598=Instance.new("Frame",v589);v598.Size,v598.BackgroundTransparency,v598.BorderSizePixel=UDim2.new(1,0 -0 ,1911 -(716 + 1194) ,0 + 0 ),1,0 + 0 ;local v602=Instance.new("UIStroke",v598);v602.Thickness,v602.ApplyStrokeMode=1.2,Enum.ApplyStrokeMode.Border;local v605=Instance.new("Frame",v32);v605.BackgroundColor3,v605.BorderSizePixel,v605.Visible=Color3.fromRGB(518 -(74 + 429) ,28 -13 ,9 + 9 ),0 -0 ,false;local v609=Instance.new("Frame",v605);v609.BorderSizePixel,v609.AnchorPoint,v609.Position,v609.Size=0 + 0 ,Vector2.new(0 -0 ,1),UDim2.new(0 -0 ,433 -(279 + 154) ,779 -(454 + 324) ,0),UDim2.new(1 + 0 ,17 -(12 + 5) ,1,0);local v614=Instance.new("TextLabel",v32);v614.BackgroundTransparency,v614.Font,v614.TextSize,v614.TextStrokeTransparency=1,Enum.Font.Code,7 + 5 ,0.25;v614.TextColor3,v614.Size,v614.AnchorPoint,v614.Visible=Color3.fromRGB(245,624 -379 ,93 + 157 ),UDim2.fromOffset(1313 -(277 + 816) ,15),Vector2.new(0.5,4 -3 ),false;local v624=Instance.new("TextLabel",v32);v624.BackgroundTransparency,v624.Font,v624.TextSize,v624.TextStrokeTransparency=1184 -(1058 + 125) ,Enum.Font.Code,3 + 8 ,975.25 -(815 + 160) ;v624.TextColor3,v624.Size,v624.AnchorPoint,v624.Visible=v9,UDim2.fromOffset(772 -592 ,32 -18 ),Vector2.new(0.5,0),false;local v633=Instance.new("Frame",v32);v633.BorderSizePixel,v633.AnchorPoint,v633.BackgroundTransparency,v633.Visible=0 + 0 ,Vector2.new(0.5 -0 ,1898.5 -(41 + 1857) ),1893.35 -(1222 + 671) ,false;local v638=Instance.new("Frame",v32);v638.AnchorPoint,v638.Size,v638.BorderSizePixel,v638.Visible=Vector2.new(0.5 -0 ,0.5 -0 ),UDim2.fromOffset(1187 -(229 + 953) ,1779 -(1111 + 663) ),1579 -(874 + 705) ,false;Instance.new("UICorner",v638).CornerRadius=UDim.new(1 + 0 ,0 + 0 );local v644={};for v720=1 -0 ,1 + 13  do local v721=0;local v722;while true do if (v721==1) then v644[v720]=v722;break;end if (v721==(679 -(642 + 37))) then v722=Instance.new("Frame",v32);v722.AnchorPoint,v722.BorderSizePixel,v722.Visible=Vector2.new(0.5 + 0 ,0.5),0 + 0 ,false;v721=2 -1 ;end end end v24[v588]={box=v589,stroke=v602,outerBlack=v593,hpBg=v605,hpBar=v609,topLbl=v614,botLbl=v624,tracer=v633,headDot=v638,bones=v644};return v24[v588];end local function v248(v646,v647) if v646 then v646.box.Visible,v646.hpBg.Visible,v646.topLbl.Visible,v646.botLbl.Visible,v646.tracer.Visible,v646.headDot.Visible=false,false,false,false,false,false;for v958=455 -(233 + 221) ,32 -18  do v646.bones[v958].Visible=false;end end if (v647 and v647:FindFirstChild("EliseyChams")) then v647.EliseyChams:Destroy();end end local function v249(v648) local v649=v24[v648];if v649 then v649.box:Destroy();v649.hpBg:Destroy();v649.topLbl:Destroy();v649.botLbl:Destroy();v649.tracer:Destroy();v649.headDot:Destroy();for v960=1 + 0 ,14 do v649.bones[v960]:Destroy();end v24[v648]=nil;end if (v648.Character and v648.Character:FindFirstChild("EliseyChams")) then v648.Character.EliseyChams:Destroy();end end local v250,v251=0,1541 -(718 + 823) ;v26(v1.RenderStepped:Connect(function(v650) if v18.unloaded then return;end if (v18.spinbot and v7.Character) then local v741,v742=v7.Character:FindFirstChild("HumanoidRootPart"),v7.Character:FindFirstChildOfClass("Humanoid");if (v741 and v742 and (v742.Health>0)) then local v996=0;while true do if (v996==0) then v742.AutoRotate=false;v741.CFrame=v741.CFrame * CFrame.Angles(0 + 0 ,math.rad(v18.spinSpeed),0) ;break;end end end elseif v7.Character then local v997=805 -(266 + 539) ;local v998;while true do if (v997==0) then v998=v7.Character:FindFirstChildOfClass("Humanoid");if (v998 and  not v998.AutoRotate) then v998.AutoRotate=true;end break;end end end v251=v251 + 1 ;v250=v250 + v650 ;if (v250>=0.45) then if v18.watermark then local v999=0;while true do if (v999==0) then v90.Text=string.format("Elisey.dll | %s | %d fps | %s",v7.Name,math.floor(v251/v250 ),os.date("%H:%M:%S"));v77.Size=UDim2.fromOffset(v90.TextBounds.X + 18 ,25);break;end end end if v18.keybinds then local v1000=0 -0 ;local v1001;while true do if (v1000==(1227 -(636 + 589))) then if v18.noclip then table.insert(v1001,"Noclip      ["   .. v19.noclip.label   .. "]" );end if v18.espEnabled then table.insert(v1001,"ESP Master  ["   .. v19.espToggle.label   .. "]" );end v1000=6 -3 ;end if (v1000==(0 -0)) then v1001={};if v18.aim then table.insert(v1001,"Aimbot      ["   .. v19.aim.label   .. "]" );end v1000=1 + 0 ;end if (v1000==1) then if v18.flickOnShot then table.insert(v1001,"Flick Shot  [LMB]");end if v18.spinbot then table.insert(v1001,"Spinbot     ["   .. v19.spin.label   .. "]" );end v1000=2;end if (v1000==3) then v125.Text=(( #v1001>0) and table.concat(v1001,"\n")) or "None" ;v101.Size=UDim2.fromOffset(68 + 117 ,(1041 -(657 + 358)) + (math.max(1, #v1001) * (36 -22)) );break;end end end v250,v251=0,0 -0 ;end local v651=workspace.CurrentCamera;if  not v651 then return;end local v652=v651.ViewportSize;local v653=((v2.MouseBehavior==Enum.MouseBehavior.LockCenter) and Vector2.new(v652.X/(1189 -(1151 + 36)) ,v652.Y/(2 + 0) )) or v2:GetMouseLocation() ;v158.Position=UDim2.fromOffset(v653.X,v653.Y);v142.Position=UDim2.fromOffset(v653.X,v653.Y);local v656=v7.Character and v7.Character:FindFirstChild("HumanoidRootPart") ;local v657,v658,v659=nil,nil,v18.fovRadius;local v660=v18.theme=="Black" ;for v723,v724 in ipairs(v0:GetPlayers()) do if (v724~=v7) then local v961=v247(v724);local v962=v724.Character;local v963,v964,v965=v962 and v962:FindFirstChild("HumanoidRootPart") ,v962 and v962:FindFirstChild("Head") ,v962 and v962:FindFirstChildOfClass("Humanoid") ;local v966=(v963 and v656 and (v656.Position-v963.Position).Magnitude) or (0 + 0) ;local v967=v963 and v964 and v965 and (v965.Health>(0 -0)) and (v966<=v18.maxEspDist) and ( not v18.teamCheck or v241(v724)) ;if  not v967 then v248(v961,v962);else local v1035=v244(v962,v964);local v1036=v962:FindFirstChild(v18.aimPart) or v964 ;local v1037,v1038=v651:WorldToViewportPoint(v1036.Position);if ((v18.aim or v18.flickOnShot) and v1038 and (v1037.Z>(1832 -(1552 + 280)))) then local v1080=834 -(64 + 770) ;local v1081;local v1082;while true do if (v1080==(0 + 0)) then v1081=Vector2.new(v1037.X,v1037.Y);v1082=(v1081-v653).Magnitude;v1080=2 -1 ;end if ((1 + 0)==v1080) then if ((v1082<v659) and ( not v18.wallCheck or v244(v962,v1036))) then v659,v657,v658=v1082,v1036,v1081;end break;end end end if  not v18.espEnabled then v248(v961,v962);else local v1083=(v18.useTeamColor and v724.TeamColor and v724.TeamColor.Color) or v9 ;local v1084=(v18.visCheckEsp and  not v1035 and v10) or v1083 ;local v1085=(v660 and Color3.fromRGB(1253 -(157 + 1086) ,10,27 -13 )) or v1084 ;local v1086=v962:FindFirstChild("EliseyChams");if v18.chams then if  not v1086 then v1086=Instance.new("Highlight",v962);v1086.Name,v1086.DepthMode,v1086.FillTransparency,v1086.OutlineTransparency="EliseyChams",Enum.HighlightDepthMode.AlwaysOnTop,(v660 and (0.55 -0)) or 0.72 ,0.1 -0 ;end v1086.FillColor=v1085;v1086.OutlineColor=(v1035 and Color3.new(1,1 -0 ,1)) or v1084 ;elseif v1086 then v1086:Destroy();end local v1087,v1088=v651:WorldToViewportPoint(v964.Position + Vector3.new(0,819.85 -(599 + 220) ,0 -0 ) );local v1089,v1090=v651:WorldToViewportPoint(v963.Position-Vector3.new(1931 -(1813 + 118) ,3.05 + 0 ,1217 -(841 + 376) ) );local v1091,v1092=v651:WorldToViewportPoint(v964.Position);if ((v1088 or v1090) and (v1087.Z>0)) then local v1118=math.abs(v1089.Y-v1087.Y );local v1119,v1120,v1121=v1118 * (0.56 -0) ,v1087.X,math.min(v1087.Y,v1089.Y);v961.box.Visible=v18.box or v18.fill ;if v961.box.Visible then local v1153=0;while true do if (v1153==(0 + 0)) then v961.box.Position,v961.box.Size=UDim2.fromOffset(v1120-(v1119/(5 -3)) ,v1121),UDim2.fromOffset(v1119,v1118);v961.box.BackgroundColor3=v1085;v1153=860 -(464 + 395) ;end if (v1153==(2 -1)) then v961.box.BackgroundTransparency=(v18.fill and ((v660 and (0.65 + 0)) or (837.85 -(467 + 370)))) or 1 ;v961.stroke.Enabled,v961.outerBlack.Enabled,v961.stroke.Color=v18.box,v18.box,v1084;break;end end end v961.headDot.Visible=v18.headDot and v1092 and (v1091.Z>(0 -0)) ;if v961.headDot.Visible then v961.headDot.Position,v961.headDot.BackgroundColor3=UDim2.fromOffset(v1091.X,v1091.Y),v1084;end if v18.skeleton then local v1156=((v965.RigType==Enum.HumanoidRigType.R15) and v245) or v246 ;for v1177=1 + 0 ,47 -33  do local v1178,v1179=v1156[v1177],v961.bones[v1177];local v1180,v1181=v1178 and v962:FindFirstChild(v1178.a) ,v1178 and v962:FindFirstChild(v1178.b) ;if (v1180 and v1181) then local v1194=0;local v1195;local v1196;local v1197;local v1198;while true do if (v1194==(0 + 0)) then v1195,v1196=v651:WorldToViewportPoint(v1180.Position);v1197,v1198=v651:WorldToViewportPoint(v1181.Position);v1194=1;end if ((2 -1)==v1194) then if ((v1196 or v1198) and (v1195.Z>(520 -(150 + 370))) and (v1197.Z>(1282 -(74 + 1208)))) then local v1202=0;local v1203;local v1204;local v1205;local v1206;while true do if (v1202==1) then v1179.Position,v1179.Size,v1179.Rotation=UDim2.fromOffset(v1206.X,v1206.Y),UDim2.fromOffset(v1205.Magnitude,2.3 -1 ),math.deg(math.atan2(v1205.Y,v1205.X));v1179.BackgroundColor3=(v660 and ((v1035 and Color3.fromRGB(235,235,245)) or Color3.fromRGB(90,426 -336 ,72 + 28 ))) or (v1035 and Color3.fromRGB(645 -(14 + 376) ,390 -165 ,157 + 85 )) or Color3.fromRGB(190,132 + 18 ,167 + 8 ) ;v1202=5 -3 ;end if ((0 + 0)==v1202) then v1203,v1204=Vector2.new(v1195.X,v1195.Y),Vector2.new(v1197.X,v1197.Y);v1205,v1206=v1204-v1203 ,(v1203 + v1204)/(80 -(23 + 55)) ;v1202=1;end if ((4 -2)==v1202) then v1179.Visible=true;break;end end else v1179.Visible=false;end break;end end else v1179.Visible=false;end end else for v1182=1 + 0 ,13 + 1  do v961.bones[v1182].Visible=false;end end v961.hpBg.Visible,v961.topLbl.Visible=v18.info,v18.info;if v18.info then local v1157=((v965.MaxHealth>(0 -0)) and math.clamp(v965.Health/v965.MaxHealth ,0,1)) or (0 + 0) ;v961.hpBg.Position,v961.hpBg.Size=UDim2.fromOffset((v1120-(v1119/(903 -(652 + 249)))) -(15 -9) ,v1121),UDim2.fromOffset(1871 -(708 + 1160) ,v1118);v961.hpBar.Size=UDim2.new(1,0 -0 ,v1157,0 -0 );v961.hpBar.BackgroundColor3=(v660 and Color3.fromRGB(220,247 -(10 + 17) ,230)) or Color3.fromHSV(v1157 * 0.33 ,0.85 + 0 ,1733 -(1400 + 332) ) ;v961.topLbl.Position=UDim2.fromOffset(v1120,v1121-2 );v961.topLbl.Text=string.format("%s [%dm] %dHP",v724.Name,math.floor(((v966>(0 -0)) and v966) or v1087.Z ),math.floor(v965.Health));end local v1127=v962:FindFirstChildOfClass("Tool");v961.botLbl.Visible=v18.weaponEsp and (v1127~=nil) ;if v961.botLbl.Visible then v961.botLbl.Position,v961.botLbl.TextColor3,v961.botLbl.Text=UDim2.fromOffset(v1120,v1121 + v1118 + (1910 -(242 + 1666)) ),v9,"["   .. v1127.Name   .. "]" ;end v961.tracer.Visible=v18.tracers;if v18.tracers then local v1167=Vector2.new(v1120,v1121 + v1118 );local v1168=Vector2.new(v652.X/(1 + 1) ,v652.Y);local v1169,v1170=v1167-v1168 ,(v1168 + v1167)/(1 + 1) ;v961.tracer.Position,v961.tracer.Size,v961.tracer.Rotation,v961.tracer.BackgroundColor3=UDim2.fromOffset(v1170.X,v1170.Y),UDim2.fromOffset(v1169.Magnitude,1 + 0 ),math.deg(math.atan2(v1169.Y,v1169.X)),v1084;end else v248(v961,nil);end end end end end v22=v657;if (v18.snapLine and v658 and  not v169.Visible) then local v743=0;local v744;local v745;while true do if (v743==0) then v744,v745=v658-v653 ,(v653 + v658)/(942 -(850 + 90)) ;v136.Position,v136.Size,v136.Rotation,v136.Visible=UDim2.fromOffset(v745.X,v745.Y),UDim2.fromOffset(v744.Magnitude,1.2),math.deg(math.atan2(v744.Y,v744.X)),true;break;end end else v136.Visible=false;end if (v18.aim and v657 and  not v169.Visible and v211(v19.aim)) then v651.CFrame=v651.CFrame:Lerp(CFrame.new(v651.CFrame.Position,v657.Position),v18.smooth);end end));local function v252(v661,v662) local v663=0 -0 ;local v664;local v665;while true do if (v663==(1392 -(360 + 1030))) then v26(v664.HealthChanged:Connect(function(v1002) if v18.unloaded then return;end local v1003=v665-v1002 ;v665=v1002;local v1004,v1005=v662:FindFirstChild("HumanoidRootPart"),workspace.CurrentCamera;if ((v1003>0) and ((tick() -v21)<=0.45) and v241(v661) and v1004 and v1005) then local v1057=0 + 0 ;local v1058;while true do if (v1057==0) then v1058=v1004.Position-v1005.CFrame.Position ;if ((v1058.Magnitude>0) and (v1058.Unit:Dot(v1005.CFrame.LookVector)>(0.9 -0))) then v240(v661.Name,v1003,v1002,v662);end break;end end end end));break;end if (v663==(0 -0)) then if ((v661==v7) or v18.unloaded) then return;end v664=v662:FindFirstChildOfClass("Humanoid") or v662:WaitForChild("Humanoid",1666 -(909 + 752) ) ;v663=1224 -(109 + 1114) ;end if (v663==1) then if ( not v664 or v18.unloaded) then return;end v665=v664.Health;v663=2;end end end local function v253(v666) local v667=0 -0 ;while true do if (1==v667) then if v666.Character then task.spawn(v252,v666,v666.Character);end v26(v666.CharacterAdded:Connect(function(v1006) v252(v666,v1006);end));break;end if (v667==(0 + 0)) then if (v666==v7) then return;end v247(v666);v667=1;end end end for v668,v669 in ipairs(v0:GetPlayers()) do v253(v669);end v26(v0.PlayerAdded:Connect(v253));v26(v0.PlayerRemoving:Connect(v249));v222.MouseButton1Click:Connect(function() local v670=242 -(6 + 236) ;while true do if (v670==2) then for v1007,v1008 in ipairs(v23) do if (v1008 and v1008.Connected) then v1008:Disconnect();end end v23={};for v1009,v1010 in pairs(v24) do v249(v1009);end v670=2 + 1 ;end if (v670==(1 + 0)) then v65();if (v64 and v64.Connected) then v64:Disconnect();end if v7.Character then local v1043=0;local v1044;while true do if (v1043==(0 -0)) then v1044=v7.Character:FindFirstChildOfClass("Humanoid");if v1044 then v1044.AutoRotate=true;end break;end end end v670=3 -1 ;end if (v670==3) then if (v27 and v27.Parent) then v27:Destroy();end if (script and script.Parent) then script:Destroy();end break;end if (v670==(1133 -(1076 + 57))) then v18.unloaded,v18.noclip=true,false;v56();v52();v670=1 + 0 ;end end end);task.spawn(v76);
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local SoundService = game:GetService("SoundService")
+local Debris = game:GetService("Debris")
+local Lighting = game:GetService("Lighting")
+local lp = Players.LocalPlayer
+if not lp then return end
+local pGui = lp:WaitForChild("PlayerGui")
+if pGui:FindFirstChild("EliseyDLL_V20") then pGui.EliseyDLL_V20:Destroy() end
+local ACCENT = Color3.fromRGB(255, 85, 175)
+local ACCENT_DIM = Color3.fromRGB(160, 45, 105)
+local ACCENT_DARK = Color3.fromRGB(130, 28, 82)
+local PARTICLE_MAIN = Color3.fromRGB(255, 70, 170)
+local PARTICLE_SEC = Color3.fromRGB(255, 200, 235)
+local BG_DARK = Color3.fromRGB(11, 11, 15)
+local BG_PANEL = Color3.fromRGB(17, 17, 23)
+local BG_ELEM = Color3.fromRGB(24, 24, 32)
+local BORDER = Color3.fromRGB(45, 45, 56)
+local cfg = {
+theme = "Pink",
+espEnabled = true, box = true, fill = true, chams = true,
+skeleton = true, headDot = true, tracers = false, info = true,
+weaponEsp = true, visCheckEsp = true, useTeamColor = false, maxEspDist = 1200,
+offscreenArrows = true, radar = true, lootEsp = false,
+aim = true, flickOnShot = true, snapLine = true, aimPart = "Head",
+wallCheck = true, showFov = true, fovRadius = 120, smooth = 0.16,
+prediction = true, predAmount = 0.13, triggerbot = false,
+hitboxExpand = false, hitboxSize = 6,
+walkSpeed = 16, jumpPower = 50, infJump = true,
+fly = false, flySpeed = 65, dash = true,
+noclip = false, spinbot = false, spinSpeed = 25, hackerSkin = true, jumpRings = true,
+customSky = true, skyTheme = "Anime Sakura", camFov = 70, freecam = false,
+bulletTracers = true,
+teamCheck = true, watermark = true, keybinds = true, hitLogs = true,
+hitSound = true, hitSoundName = "Rust Crunch", hitEffect = true, hit3D = true, crosshair = true, unloaded = false
+}
+local HIT_SOUNDS = {
+["Rust Crunch"] = "rbxassetid://4764109000",
+["Meow"] = "rbxassetid://7148585764",
+["Skeet Bell"] = "rbxassetid://4817809188",
+["Rust Headshot"] = "rbxassetid://160432334",
+["Cod Marker"] = "rbxassetid://5952120301",
+["Anime Pop"] = "rbxassetid://9119713951",
+["Laser Zap"] = "rbxassetid://138087017"
+}
+local binds = {
+menu = { kind = "KeyCode", value = Enum.KeyCode.Insert, label = "Insert" },
+aim = { kind = "UserInputType", value = Enum.UserInputType.MouseButton2, label = "RMB" },
+espToggle = { kind = "KeyCode", value = Enum.KeyCode.F3, label = "F3" },
+noclip = { kind = "KeyCode", value = Enum.KeyCode.N, label = "N" },
+spin = { kind = "KeyCode", value = Enum.KeyCode.C, label = "C" },
+fly = { kind = "KeyCode", value = Enum.KeyCode.F, label = "F" },
+dash = { kind = "KeyCode", value = Enum.KeyCode.Q, label = "Q" },
+freecam = { kind = "KeyCode", value = Enum.KeyCode.V, label = "V" }
+}
+local waitingBindFor, lastShotTime, lastDashTime, currentBestTarget = nil, 0, 0, nil
+local conns, visuals, lootVisuals, themeUpdaters, savedHitboxes = {}, {}, {}, {}, {}
+local function bind(c) table.insert(conns, c) return c end
+local gui = Instance.new("ScreenGui")
+gui.Name = "EliseyDLL_V20"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = pGui
+local visualLayer = Instance.new("Folder", gui)
+visualLayer.Name = "ESPLayer"
+local savedLighting = {
+ClockTime = Lighting.ClockTime, Brightness = Lighting.Brightness,
+Ambient = Lighting.Ambient, OutdoorAmbient = Lighting.OutdoorAmbient,
+ColorShift_Top = Lighting.ColorShift_Top, ColorShift_Bottom = Lighting.ColorShift_Bottom
+}
+local hiddenOldSky = {}
+for _, obj in ipairs(Lighting:GetChildren()) do
+if obj:IsA("Sky") or obj:IsA("Atmosphere") then table.insert(hiddenOldSky, obj) end
+end
+local customSkyObj = Instance.new("Sky")
+customSkyObj.Name = "EliseyCustomSky"
+customSkyObj.StarCount = 4500
+customSkyObj.CelestialBodiesShown = true
+local customAtmObj = Instance.new("Atmosphere")
+customAtmObj.Name = "EliseyAtmosphere"
+local customBloom = Instance.new("BloomEffect")
+customBloom.Name = "EliseyBloom"
+customBloom.Intensity = 0.45
+customBloom.Size = 24
+customBloom.Threshold = 1.15
+local customCC = Instance.new("ColorCorrectionEffect")
+customCC.Name = "EliseyColorCorrection"
+customCC.Saturation = 0.2
+customCC.Contrast = 0.08
+local SKY_PRESETS = {
+["Anime Sakura"] = {
+clock = 17.6, brightness = 2.2, ambient = Color3.fromRGB(145, 95, 130), outdoor = Color3.fromRGB(185, 125, 165),
+topShift = Color3.fromRGB(255, 175, 220), botShift = Color3.fromRGB(120, 75, 130),
+atmDensity = 0.30, atmOffset = 0.45, atmColor = Color3.fromRGB(255, 180, 225), atmDecay = Color3.fromRGB(190, 105, 165),
+atmGlare = 0.75, atmHaze = 1.8, ccTint = Color3.fromRGB(255, 235, 248),
+Bk = "rbxassetid://271042516", Dn = "rbxassetid://271077243", Ft = "rbxassetid://271042556",
+Lf = "rbxassetid://271042310", Rt = "rbxassetid://271042467", Up = "rbxassetid://271077958"
+},
+["Anime Midnight"] = {
+clock = 22.4, brightness = 1.7, ambient = Color3.fromRGB(85, 65, 125), outdoor = Color3.fromRGB(115, 85, 160),
+topShift = Color3.fromRGB(175, 135, 255), botShift = Color3.fromRGB(55, 40, 95),
+atmDensity = 0.34, atmOffset = 0.3, atmColor = Color3.fromRGB(165, 130, 255), atmDecay = Color3.fromRGB(95, 55, 155),
+atmGlare = 0.5, atmHaze = 1.5, ccTint = Color3.fromRGB(238, 232, 255),
+Bk = "rbxassetid://159454299", Dn = "rbxassetid://159454296", Ft = "rbxassetid://159454293",
+Lf = "rbxassetid://159454286", Rt = "rbxassetid://159454300", Up = "rbxassetid://159454288"
+},
+["Pink Night"] = {
+clock = 21.2, brightness = 1.6, ambient = Color3.fromRGB(95, 55, 90), outdoor = Color3.fromRGB(130, 75, 120),
+topShift = Color3.fromRGB(255, 110, 190), botShift = Color3.fromRGB(70, 35, 80),
+atmDensity = 0.34, atmOffset = 0.25, atmColor = Color3.fromRGB(255, 120, 195), atmDecay = Color3.fromRGB(115, 35, 95),
+atmGlare = 0.45, atmHaze = 1.6, ccTint = Color3.fromRGB(255, 232, 246),
+Bk = "rbxassetid://159454299", Dn = "rbxassetid://159454296", Ft = "rbxassetid://159454293",
+Lf = "rbxassetid://159454286", Rt = "rbxassetid://159454300", Up = "rbxassetid://159454288"
+},
+["Noir Black"] = {
+clock = 0.0, brightness = 1.1, ambient = Color3.fromRGB(35, 35, 42), outdoor = Color3.fromRGB(48, 48, 56),
+topShift = Color3.fromRGB(120, 120, 130), botShift = Color3.fromRGB(15, 15, 20),
+atmDensity = 0.42, atmOffset = 0.15, atmColor = Color3.fromRGB(40, 40, 48), atmDecay = Color3.fromRGB(18, 18, 22),
+atmGlare = 0.15, atmHaze = 2.0, ccTint = Color3.fromRGB(220, 220, 228),
+Bk = "rbxassetid://159454299", Dn = "rbxassetid://159454296", Ft = "rbxassetid://159454293",
+Lf = "rbxassetid://159454286", Rt = "rbxassetid://159454300", Up = "rbxassetid://159454288"
+}
+}
+local function restoreDefaultSky()
+customSkyObj.Parent, customAtmObj.Parent, customBloom.Parent, customCC.Parent = nil, nil, nil, nil
+for _, old in ipairs(hiddenOldSky) do if old then old.Parent = Lighting end end
+for prop, val in pairs(savedLighting) do pcall(function() Lighting[prop] = val end) end
+end
+local function applyCustomSky()
+if not cfg.customSky or cfg.unloaded then restoreDefaultSky() return end
+local preset = SKY_PRESETS[cfg.skyTheme] or SKY_PRESETS["Anime Sakura"]
+for _, old in ipairs(hiddenOldSky) do if old and old.Parent == Lighting then old.Parent = nil end end
+Lighting.ClockTime, Lighting.Brightness = preset.clock, preset.brightness
+Lighting.Ambient, Lighting.OutdoorAmbient = preset.ambient, preset.outdoor
+Lighting.ColorShift_Top, Lighting.ColorShift_Bottom = preset.topShift, preset.botShift
+customSkyObj.SkyboxBk, customSkyObj.SkyboxDn = preset.Bk, preset.Dn
+customSkyObj.SkyboxFt, customSkyObj.SkyboxLf = preset.Ft, preset.Lf
+customSkyObj.SkyboxRt, customSkyObj.SkyboxUp = preset.Rt, preset.Up
+customSkyObj.Parent = Lighting
+customAtmObj.Density, customAtmObj.Offset = preset.atmDensity, preset.atmOffset
+customAtmObj.Color, customAtmObj.Decay = preset.atmColor, preset.atmDecay
+customAtmObj.Glare, customAtmObj.Haze = preset.atmGlare, preset.atmHaze
+customAtmObj.Parent = Lighting
+customCC.TintColor = preset.ccTint
+customCC.Saturation = (cfg.theme == "Black") and -0.35 or 0.22
+customBloom.Parent, customCC.Parent = Lighting, Lighting
+end
+pcall(applyCustomSky)
+local function restoreHitboxes()
+for part, data in pairs(savedHitboxes) do
+if part and part.Parent then
+part.Size, part.Transparency, part.CanCollide = data.size, data.trans, data.collide
+part.Color, part.Material = data.color, data.mat
+end
+end
+savedHitboxes = {}
+end
+local tracerRayParams = RaycastParams.new()
+tracerRayParams.FilterType = Enum.RaycastFilterType.Exclude
+local function spawnBulletTracer()
+if not cfg.bulletTracers or cfg.unloaded then return end
+local cam = workspace.CurrentCamera
+local myChar = lp.Character
+if not cam or not myChar then return end
+local tool = myChar:FindFirstChildOfClass("Tool")
+local handle = tool and tool:FindFirstChild("Handle")
+local startPos = handle and handle.Position or (cam.CFrame * CFrame.new(0.6, -0.4, -1.5)).Position
+local vp = cam.ViewportSize
+local aim2D = (UIS.MouseBehavior == Enum.MouseBehavior.LockCenter) and Vector2.new(vp.X / 2, vp.Y / 2) or UIS:GetMouseLocation()
+local unitRay = cam:ViewportPointToRay(aim2D.X, aim2D.Y)
+tracerRayParams.FilterDescendantsInstances = {myChar, cam}
+local res = workspace:Raycast(unitRay.Origin, unitRay.Direction * 900, tracerRayParams)
+local endPos = res and res.Position or (unitRay.Origin + unitRay.Direction * 500)
+local dist = (endPos - startPos).Magnitude
+if dist < 1 then return end
+local beam = Instance.new("Part", workspace)
+beam.Name = "EliseyBulletTracer"
+beam.Anchored, beam.CanCollide, beam.CastShadow = true, false, false
+beam.Material = Enum.Material.Neon
+beam.Color = ACCENT
+beam.Transparency = 0.1
+beam.Size = Vector3.new(0.12, 0.12, dist)
+beam.CFrame = CFrame.new((startPos + endPos) / 2, endPos)
+TweenService:Create(beam, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+Size = Vector3.new(0.01, 0.01, dist),
+Transparency = 1
+}):Play()
+Debris:AddItem(beam, 0.37)
+if res then
+local spark = Instance.new("Part", workspace)
+spark.Anchored, spark.CanCollide, spark.CastShadow = true, false, false
+spark.Shape = Enum.PartType.Ball
+spark.Material = Enum.Material.Neon
+spark.Color = PARTICLE_SEC
+spark.Size = Vector3.new(0.45, 0.45, 0.45)
+spark.CFrame = CFrame.new(endPos)
+TweenService:Create(spark, TweenInfo.new(0.28), { Size = Vector3.new(0.05, 0.05, 0.05), Transparency = 1 }):Play()
+Debris:AddItem(spark, 0.3)
+end
+end
+local phasedWalls = {}
+local noclipOverlap = OverlapParams.new()
+noclipOverlap.FilterType = Enum.RaycastFilterType.Exclude
+local function restoreNoclipState()
+for wall, _ in pairs(phasedWalls) do
+if wall and wall.Parent then wall.CanCollide = true end
+end
+phasedWalls = {}
+end
+bind(RunService.Stepped:Connect(function()
+if cfg.unloaded then return end
+if not cfg.noclip then
+if next(phasedWalls) ~= nil then restoreNoclipState() end
+return
+end
+local char = lp.Character
+local root = char and char:FindFirstChild("HumanoidRootPart")
+local hum = char and char:FindFirstChildOfClass("Humanoid")
+if not char or not root or not hum then return end
+noclipOverlap.FilterDescendantsInstances = {char, workspace.Terrain}
+local scanBox = root.CFrame * CFrame.new(0, 1.2, 0)
+local nearby = workspace:GetPartBoundsInBox(scanBox, Vector3.new(4.8, 3.6, 4.8), noclipOverlap)
+local currentTouch = {}
+local feetY = root.Position.Y - (hum.HipHeight + (root.Size.Y * 0.5))
+for _, obj in ipairs(nearby) do
+if obj:IsA("BasePart") and not obj:IsA("Terrain") then
+local topY = obj.Position.Y + (obj.Size.Y * 0.5)
+if topY > (feetY + 0.6) and (obj.CanCollide or phasedWalls[obj]) then
+currentTouch[obj] = true
+phasedWalls[obj] = true
+obj.CanCollide = false
+end
+end
+end
+for wall, _ in pairs(phasedWalls) do
+if not currentTouch[wall] then
+if wall and wall.Parent then wall.CanCollide = true end
+phasedWalls[wall] = nil
+end
+end
+end))
+local flyVel, flyGyro = nil, nil
+local function stopFly()
+if flyVel then flyVel:Destroy(); flyVel = nil end
+if flyGyro then flyGyro:Destroy(); flyGyro = nil end
+local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+if hum then hum.PlatformStand = false end
+end
+local freecamCF = nil
+local function toggleFreecam(state)
+cfg.freecam = state
+local cam = workspace.CurrentCamera
+local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+if state and cam then
+freecamCF = cam.CFrame
+cam.CameraType = Enum.CameraType.Scriptable
+if root then root.Anchored = true end
+else
+if cam then cam.CameraType = Enum.CameraType.Custom end
+if root then root.Anchored = false end
+freecamCF = nil
+end
+end
+local function doDash()
+if not cfg.dash or cfg.unloaded or tick() - lastDashTime < 0.7 then return end
+local char = lp.Character
+local root = char and char:FindFirstChild("HumanoidRootPart")
+local hum = char and char:FindFirstChildOfClass("Humanoid")
+if not root or not hum then return end
+lastDashTime = tick()
+local dir = hum.MoveDirection.Magnitude > 0 and hum.MoveDirection.Unit or root.CFrame.LookVector
+local bv = Instance.new("BodyVelocity", root)
+bv.MaxForce = Vector3.new(1e5, 0, 1e5)
+bv.Velocity = dir * 85
+Debris:AddItem(bv, 0.16)
+for i = 1, 5 do
+local ghost = Instance.new("Part", workspace)
+ghost.Size, ghost.Anchored, ghost.CanCollide = Vector3.new(1.2, 2.2, 0.8), true, false
+ghost.Material, ghost.Color, ghost.Transparency = Enum.Material.Neon, ACCENT, 0.45
+ghost.CFrame = root.CFrame * CFrame.new(0, 0, i * 0.6)
+TweenService:Create(ghost, TweenInfo.new(0.3), { Transparency = 1, Size = Vector3.new(0.2, 0.2, 0.2) }):Play()
+Debris:AddItem(ghost, 0.32)
+end
+end
+local savedBodyData, hiddenItems, savedTemplates, tempVisuals = {}, {}, {}, {}
+local jumpConn = nil
+local function clearMyCharEffects()
+for _, obj in ipairs(tempVisuals) do if obj and obj.Parent then obj:Destroy() end end
+tempVisuals = {}
+for part, data in pairs(savedBodyData) do
+if part and part.Parent then
+part.Color, part.Material, part.Transparency = data.color, data.material, data.transparency
+end
+end
+savedBodyData = {}
+for item, oldTrans in pairs(hiddenItems) do if item and item.Parent then item.Transparency = oldTrans end end
+hiddenItems = {}
+for inst, oldVal in pairs(savedTemplates) do
+if inst and inst.Parent then
+if inst:IsA("Shirt") then inst.ShirtTemplate = oldVal
+elseif inst:IsA("Pants") then inst.PantsTemplate = oldVal
+elseif inst:IsA("ShirtGraphic") then inst.Graphic = oldVal end
+end
+end
+savedTemplates = {}
+end
+local function attachBoxPart(parent, basePart, size, color, material, offset)
+local p = Instance.new("Part")
+p.Size, p.Color, p.Material = size, color, material or Enum.Material.SmoothPlastic
+p.CanCollide, p.Massless, p.CastShadow = false, true, false
+p.CFrame = basePart.CFrame * offset
+p.Parent = parent
+table.insert(tempVisuals, p)
+local w = Instance.new("WeldConstraint")
+w.Part0, w.Part1, w.Parent = basePart, p, p
+return p
+end
+local function createShirtPlate(char, torso, isBack)
+local plate = attachBoxPart(char, torso, Vector3.new(1.75, 1.55, 0.05), Color3.fromRGB(12, 12, 16), nil, CFrame.new(0, 0.05, isBack and 0.52 or -0.52))
+local sGui = Instance.new("SurfaceGui", plate)
+sGui.Face = isBack and Enum.NormalId.Back or Enum.NormalId.Front
+sGui.AlwaysOnTop, sGui.LightInfluence = false, 0
+table.insert(tempVisuals, sGui)
+local bg = Instance.new("Frame", sGui)
+bg.Size, bg.BackgroundColor3, bg.BorderSizePixel = UDim2.new(1, 0, 1, 0), Color3.fromRGB(12, 12, 16), 0
+local topStripe = Instance.new("Frame", bg)
+topStripe.Size, topStripe.Position, topStripe.BackgroundColor3, topStripe.BorderSizePixel = UDim2.new(0.84, 0, 0.04, 0), UDim2.new(0.08, 0, 0.16, 0), ACCENT, 0
+local brand = Instance.new("TextLabel", bg)
+brand.Size, brand.Position, brand.BackgroundTransparency = UDim2.new(0.9, 0, 0.30, 0), UDim2.new(0.05, 0, 0.24, 0), 1
+brand.Font, brand.TextScaled, brand.TextColor3, brand.Text = Enum.Font.Code, true, ACCENT, "Elisey.dll"
+local sub = Instance.new("TextLabel", bg)
+sub.Size, sub.Position, sub.BackgroundTransparency = UDim2.new(0.86, 0, 0.14, 0), UDim2.new(0.07, 0, 0.58, 0), 1
+sub.Font, sub.TextScaled, sub.TextColor3, sub.Text = Enum.Font.Code, true, Color3.fromRGB(220, 220, 235), "> root@hacker:~#"
+local botStripe = Instance.new("Frame", bg)
+botStripe.Size, botStripe.Position, botStripe.BackgroundColor3, botStripe.BorderSizePixel = UDim2.new(0.84, 0, 0.03, 0), UDim2.new(0.08, 0, 0.78, 0), ACCENT_DIM, 0
+end
+local function applyHackerSkin(char)
+local root = char:FindFirstChild("HumanoidRootPart")
+local head = char:FindFirstChild("Head")
+local torso = char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso")
+if not root then return end
+for _, inst in ipairs(char:GetChildren()) do
+if inst:IsA("Shirt") then savedTemplates[inst] = inst.ShirtTemplate; inst.ShirtTemplate = ""
+elseif inst:IsA("Pants") then savedTemplates[inst] = inst.PantsTemplate; inst.PantsTemplate = ""
+elseif inst:IsA("ShirtGraphic") then savedTemplates[inst] = inst.Graphic; inst.Graphic = ""
+elseif inst:IsA("Accessory") then
+local h = inst:FindFirstChild("Handle")
+if h and h:IsA("BasePart") then hiddenItems[h] = h.Transparency; h.Transparency = 1 end
+end
+end
+for _, part in ipairs(char:GetDescendants()) do
+if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+savedBodyData[part] = { color = part.Color, material = part.Material, transparency = part.Transparency }
+local n = part.Name
+if n == "LeftHand" or n == "RightHand" then part.Material, part.Color = Enum.Material.SmoothPlastic, Color3.fromRGB(225, 200, 185)
+elseif string.find(n, "Torso") or string.find(n, "Arm") then part.Material, part.Color = Enum.Material.Fabric, Color3.fromRGB(15, 15, 20)
+else part.Material, part.Color = Enum.Material.SmoothPlastic, Color3.fromRGB(10, 10, 14) end
+end
+end
+if torso then createShirtPlate(char, torso, false); createShirtPlate(char, torso, true) end
+if head then
+head.Transparency = 1
+for _, d in ipairs(head:GetChildren()) do if d:IsA("Decal") then hiddenItems[d] = d.Transparency; d.Transparency = 1 end end
+local cBlack, cHood = Color3.fromRGB(12, 12, 16), Color3.fromRGB(22, 22, 30)
+local cSkin, cWhite = Color3.fromRGB(228, 202, 186), Color3.fromRGB(250, 250, 255)
+attachBoxPart(char, head, Vector3.new(1.22, 1.22, 1.22), cSkin, Enum.Material.SmoothPlastic, CFrame.new(0, 0.05, 0))
+attachBoxPart(char, head, Vector3.new(1.34, 0.24, 1.34), cHood, Enum.Material.Fabric, CFrame.new(0, 0.62, 0.02))
+attachBoxPart(char, head, Vector3.new(1.34, 1.26, 0.24), cHood, Enum.Material.Fabric, CFrame.new(0, 0.05, 0.58))
+attachBoxPart(char, head, Vector3.new(0.16, 1.26, 1.28), cHood, Enum.Material.Fabric, CFrame.new(-0.62, 0.05, 0.02))
+attachBoxPart(char, head, Vector3.new(0.16, 1.26, 1.28), cHood, Enum.Material.Fabric, CFrame.new(0.62, 0.05, 0.02))
+attachBoxPart(char, head, Vector3.new(1.36, 0.06, 0.08), ACCENT, Enum.Material.Neon, CFrame.new(0, 0.54, -0.64))
+attachBoxPart(char, head, Vector3.new(1.24, 0.46, 0.08), cBlack, Enum.Material.Fabric, CFrame.new(0, -0.32, -0.61))
+attachBoxPart(char, head, Vector3.new(1.25, 0.05, 0.09), ACCENT, Enum.Material.Neon, CFrame.new(0, -0.09, -0.61))
+attachBoxPart(char, head, Vector3.new(1.32, 0.09, 0.09), cBlack, nil, CFrame.new(0, 0.26, -0.65))
+attachBoxPart(char, head, Vector3.new(0.08, 0.09, 0.85), cBlack, nil, CFrame.new(-0.66, 0.26, -0.25))
+attachBoxPart(char, head, Vector3.new(0.08, 0.09, 0.85), cBlack, nil, CFrame.new(0.66, 0.26, -0.25))
+for side = -1, 1, 2 do
+local cx = side * 0.31
+attachBoxPart(char, head, Vector3.new(0.46, 0.11, 0.10), cBlack, nil, CFrame.new(cx, 0.22, -0.66))
+attachBoxPart(char, head, Vector3.new(0.38, 0.10, 0.10), cBlack, nil, CFrame.new(cx, 0.12, -0.66))
+attachBoxPart(char, head, Vector3.new(0.24, 0.08, 0.10), cBlack, nil, CFrame.new(cx, 0.04, -0.66))
+attachBoxPart(char, head, Vector3.new(0.08, 0.08, 0.11), cWhite, Enum.Material.Neon, CFrame.new(cx - 0.11, 0.21, -0.665))
+attachBoxPart(char, head, Vector3.new(0.08, 0.08, 0.11), cWhite, Enum.Material.Neon, CFrame.new(cx - 0.03, 0.13, -0.665))
+attachBoxPart(char, head, Vector3.new(0.07, 0.07, 0.11), ACCENT, Enum.Material.Neon, CFrame.new(cx + 0.09, 0.18, -0.665))
+end
+end
+end
+local function applyMyCharacterStyle()
+pcall(function()
+clearMyCharEffects()
+if cfg.unloaded or not cfg.hackerSkin then return end
+if lp.Character then applyHackerSkin(lp.Character) end
+end)
+end
+local lastJumpEffectTime = 0
+local function spawnJumpWave()
+if not cfg.jumpRings or cfg.unloaded or tick() - lastJumpEffectTime < 0.25 then return end
+lastJumpEffectTime = tick()
+local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+if not root then return end
+local ring = Instance.new("Part", workspace)
+ring.Anchored, ring.CanCollide, ring.Material = true, false, Enum.Material.Neon
+ring.Color = (cfg.theme == "Black") and Color3.fromRGB(18, 18, 22) or ACCENT
+ring.Transparency = 0.15
+ring.Size, ring.Shape = Vector3.new(0.15, 1.2, 1.2), Enum.PartType.Cylinder
+ring.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+TweenService:Create(ring, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = Vector3.new(0.05, 8.5, 8.5), Transparency = 1 }):Play()
+Debris:AddItem(ring, 0.48)
+local att = Instance.new("Attachment", ring)
+local jumpStars = Instance.new("ParticleEmitter", att)
+jumpStars.Texture = "rbxassetid://284205403"
+jumpStars.Color = ColorSequence.new(PARTICLE_SEC, PARTICLE_MAIN)
+jumpStars.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.4), NumberSequenceKeypoint.new(1, 0) })
+jumpStars.LightEmission = (cfg.theme == "Black") and 0.2 or 1
+jumpStars.Lifetime, jumpStars.Speed = NumberRange.new(0.35, 0.6), NumberRange.new(4, 9)
+jumpStars.SpreadAngle, jumpStars.Rate = Vector2.new(180, 180), 0
+jumpStars:Emit(12)
+end
+local function setupCharacterHooks(char)
+if jumpConn and jumpConn.Connected then jumpConn:Disconnect(); jumpConn = nil end
+phasedWalls = {}; stopFly()
+if not char then return end
+local hum = char:WaitForChild("Humanoid", 5)
+if hum then
+jumpConn = hum.StateChanged:Connect(function(_, newState)
+if newState == Enum.HumanoidStateType.Jumping then spawnJumpWave() end
+end)
+end
+task.wait(0.35)
+applyMyCharacterStyle()
+end
+if lp.Character then task.spawn(setupCharacterHooks, lp.Character) end
+bind(lp.CharacterAdded:Connect(setupCharacterHooks))
+bind(UIS.JumpRequest:Connect(function()
+if cfg.unloaded or not cfg.infJump then return end
+local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+if hum and hum.Health > 0 then
+hum:ChangeState(Enum.HumanoidStateType.Jumping)
+spawnJumpWave()
+end
+end))local hitSfx = Instance.new("Sound", gui)
+hitSfx.SoundId = HIT_SOUNDS[cfg.hitSoundName] or HIT_SOUNDS["Rust Crunch"]
+hitSfx.Volume = 1.2
+local function showWelcomeBanner()
+pcall(function()
+local chime = Instance.new("Sound", gui)
+chime.SoundId, chime.Volume = "rbxassetid://6026984224", 0.85
+SoundService:PlayLocalSound(chime)
+Debris:AddItem(chime, 4)
+end)
+local banner = Instance.new("Frame", gui)
+banner.AnchorPoint, banner.Position, banner.Size = Vector2.new(1, 1), UDim2.new(1, 340, 1, -24), UDim2.fromOffset(315, 54)
+banner.BackgroundColor3, banner.BorderSizePixel = BG_DARK, 0
+local st = Instance.new("UIStroke", banner)
+st.Color, st.Thickness = ACCENT, 1
+local leftStrip = Instance.new("Frame", banner)
+leftStrip.Size, leftStrip.BackgroundColor3, leftStrip.BorderSizePixel = UDim2.new(0, 3, 1, 0), ACCENT, 0
+local topTitle = Instance.new("TextLabel", banner)
+topTitle.Size, topTitle.Position, topTitle.BackgroundTransparency = UDim2.new(1, -18, 0, 22), UDim2.fromOffset(12, 6), 1
+topTitle.Font, topTitle.TextSize, topTitle.TextColor3 = Enum.Font.Code, 13, ACCENT
+topTitle.TextXAlignment, topTitle.Text = Enum.TextXAlignment.Left, "ДОБРО ПОЖАЛОВАТЬ  //  Elisey.dll"
+local subText = Instance.new("TextLabel", banner)
+subText.Size, subText.Position, subText.BackgroundTransparency = UDim2.new(1, -18, 0, 18), UDim2.fromOffset(12, 27), 1
+subText.Font, subText.TextSize, subText.TextColor3 = Enum.Font.Code, 12, Color3.fromRGB(220, 220, 232)
+subText.TextXAlignment, subText.Text = Enum.TextXAlignment.Left, string.format("User: %s  |  Menu: [%s]", lp.Name, binds.menu.label)
+TweenService:Create(banner, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Position = UDim2.new(1, -18, 1, -24) }):Play()
+task.delay(3.8, function()
+if not banner or not banner.Parent then return end
+local t = TweenService:Create(banner, TweenInfo.new(0.35), { Position = UDim2.new(1, 340, 1, -24) })
+t:Play(); t.Completed:Wait()
+if banner and banner.Parent then banner:Destroy() end
+end)
+end
+local wmFrame = Instance.new("Frame", gui)
+wmFrame.AnchorPoint, wmFrame.Position, wmFrame.Size = Vector2.new(1, 0), UDim2.new(1, -14, 0, 48), UDim2.fromOffset(295, 25)
+wmFrame.BackgroundColor3, wmFrame.BorderSizePixel, wmFrame.Visible = BG_DARK, 0, cfg.watermark
+Instance.new("UIStroke", wmFrame).Color = BORDER
+local wmTop = Instance.new("Frame", wmFrame)
+wmTop.Size, wmTop.BackgroundColor3, wmTop.BorderSizePixel = UDim2.new(1, 0, 0, 2), ACCENT, 0
+local wmText = Instance.new("TextLabel", wmFrame)
+wmText.Size, wmText.Position, wmText.BackgroundTransparency = UDim2.new(1, -14, 1, -2), UDim2.fromOffset(7, 2), 1
+wmText.Font, wmText.TextSize, wmText.TextColor3 = Enum.Font.Code, 12, Color3.fromRGB(238, 238, 246)
+wmText.TextXAlignment, wmText.Text = Enum.TextXAlignment.Right, "Elisey.dll | " .. lp.Name .. " | 60 fps"
+local kbFrame = Instance.new("Frame", gui)
+kbFrame.AnchorPoint, kbFrame.Position, kbFrame.Size = Vector2.new(1, 0), UDim2.new(1, -14, 0, 79), UDim2.fromOffset(185, 92)
+kbFrame.BackgroundColor3, kbFrame.BackgroundTransparency, kbFrame.BorderSizePixel, kbFrame.Visible = BG_DARK, 0.08, 0, cfg.keybinds
+Instance.new("UIStroke", kbFrame).Color = BORDER
+local kbTop = Instance.new("Frame", kbFrame)
+kbTop.Size, kbTop.BackgroundColor3, kbTop.BorderSizePixel = UDim2.new(1, 0, 0, 2), ACCENT, 0
+local kbHeader = Instance.new("TextLabel", kbFrame)
+kbHeader.Size, kbHeader.Position, kbHeader.BackgroundTransparency = UDim2.new(1, -12, 0, 18), UDim2.fromOffset(6, 3), 1
+kbHeader.Font, kbHeader.TextSize, kbHeader.TextColor3, kbHeader.TextXAlignment, kbHeader.Text = Enum.Font.Code, 11, ACCENT, Enum.TextXAlignment.Left, "KEYBINDS"
+local kbBody = Instance.new("TextLabel", kbFrame)
+kbBody.Size, kbBody.Position, kbBody.BackgroundTransparency = UDim2.new(1, -12, 1, -22), UDim2.fromOffset(6, 21), 1
+kbBody.Font, kbBody.TextSize, kbBody.TextColor3 = Enum.Font.Code, 11, Color3.fromRGB(205, 205, 218)
+kbBody.TextXAlignment, kbBody.TextYAlignment, kbBody.Text = Enum.TextXAlignment.Left, Enum.TextYAlignment.Top, ""
+local radarFrame = Instance.new("Frame", gui)
+radarFrame.Position, radarFrame.Size = UDim2.fromOffset(16, 56), UDim2.fromOffset(145, 145)
+radarFrame.BackgroundColor3, radarFrame.BackgroundTransparency, radarFrame.BorderSizePixel = BG_DARK, 0.12, 0
+radarFrame.ClipsDescendants = true
+radarFrame.Visible = cfg.radar
+Instance.new("UIStroke", radarFrame).Color = BORDER
+local radarTop = Instance.new("Frame", radarFrame)
+radarTop.Size, radarTop.BackgroundColor3, radarTop.BorderSizePixel = UDim2.new(1, 0, 0, 2), ACCENT, 0
+local rLineH = Instance.new("Frame", radarFrame)
+rLineH.Size, rLineH.Position, rLineH.BackgroundColor3, rLineH.BorderSizePixel = UDim2.new(1, 0, 0, 1), UDim2.new(0, 0, 0.5, 0), BORDER, 0
+local rLineV = Instance.new("Frame", radarFrame)
+rLineV.Size, rLineV.Position, rLineV.BackgroundColor3, rLineV.BorderSizePixel = UDim2.new(0, 1, 1, 0), UDim2.new(0.5, 0, 0, 0), BORDER, 0
+local rCenter = Instance.new("TextLabel", radarFrame)
+rCenter.AnchorPoint, rCenter.Position, rCenter.Size, rCenter.BackgroundTransparency = Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 0.5, 0), UDim2.fromOffset(14, 14), 1
+rCenter.Font, rCenter.TextSize, rCenter.TextColor3, rCenter.Text = Enum.Font.Code, 12, Color3.new(1, 1, 1), "▲"
+local rLabel = Instance.new("TextLabel", radarFrame)
+rLabel.Position, rLabel.Size, rLabel.BackgroundTransparency = UDim2.fromOffset(5, 3), UDim2.fromOffset(65, 12), 1
+rLabel.Font, rLabel.TextSize, rLabel.TextColor3, rLabel.TextXAlignment, rLabel.Text = Enum.Font.Code, 10, ACCENT, Enum.TextXAlignment.Left, "RADAR 250m"
+local snapLine = Instance.new("Frame", gui)
+snapLine.AnchorPoint, snapLine.BackgroundColor3, snapLine.BackgroundTransparency, snapLine.BorderSizePixel, snapLine.Visible = Vector2.new(0.5, 0.5), ACCENT, 0.25, 0, false
+local chHolder = Instance.new("Frame", gui)
+chHolder.AnchorPoint, chHolder.Position, chHolder.Size, chHolder.BackgroundTransparency, chHolder.Visible = Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 0.5, 0), UDim2.fromOffset(20, 20), 1, cfg.crosshair
+local chBoxes = {}
+for _, d in ipairs({{0,-6,2,5},{0,6,2,5},{-6,0,5,2},{6,0,5,2},{0,0,2,2}}) do
+local p = Instance.new("Frame", chHolder)
+p.AnchorPoint, p.Position, p.Size = Vector2.new(0.5, 0.5), UDim2.new(0.5, d, 0.5, d), UDim2.fromOffset(d, d)
+p.BackgroundColor3, p.BorderSizePixel = ACCENT, 0
+Instance.new("UIStroke", p).Thickness = 0.8
+table.insert(chBoxes, p)
+end
+local hitCross = Instance.new("Frame", gui)
+hitCross.AnchorPoint, hitCross.Size, hitCross.BackgroundTransparency, hitCross.Visible = Vector2.new(0.5, 0.5), UDim2.fromOffset(24, 24), 1, false
+local crossLines = {}
+for _, ang in ipairs({45, -45}) do
+local line = Instance.new("Frame", hitCross)
+line.AnchorPoint, line.Position, line.Size, line.Rotation = Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 0.5, 0), UDim2.fromOffset(18, 2), ang
+line.BackgroundColor3, line.BorderSizePixel = ACCENT, 0
+table.insert(crossLines, line)
+end
+local function spawn3DHitEffect(targetChar)
+if not cfg.hit3D or cfg.unloaded or not targetChar then return end
+local hitPart = targetChar:FindFirstChild("UpperTorso") or targetChar:FindFirstChild("Torso") or targetChar:FindFirstChild("HumanoidRootPart")
+if not hitPart then return end
+local att = Instance.new("Attachment", hitPart)
+att.Position = Vector3.new(0, 0.25, 0)
+local blood = Instance.new("ParticleEmitter", att)
+blood.Texture = "rbxassetid://243098098"
+blood.Color = ColorSequence.new(PARTICLE_MAIN, (cfg.theme == "Black") and Color3.fromRGB(5, 5, 8) or Color3.fromRGB(190, 20, 110))
+blood.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 0) })
+blood.LightEmission = (cfg.theme == "Black") and 0 or 0.35
+blood.Lifetime, blood.Speed, blood.SpreadAngle = NumberRange.new(0.45, 0.75), NumberRange.new(6, 13), Vector2.new(180, 180)
+blood.Acceleration, blood.Drag, blood.Rate = Vector3.new(0, -28, 0), 1.5, 0
+blood:Emit(18)
+local stars = Instance.new("ParticleEmitter", att)
+stars.Texture = "rbxassetid://284205403"
+stars.Color = ColorSequence.new(PARTICLE_SEC, PARTICLE_MAIN)
+stars.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0) })
+stars.LightEmission = (cfg.theme == "Black") and 0.25 or 1
+stars.Lifetime, stars.Speed, stars.SpreadAngle = NumberRange.new(0.5, 0.85), NumberRange.new(5, 11), Vector2.new(180, 180)
+stars.Drag, stars.Rate = 2.2, 0
+stars:Emit(14)
+local flashHl = Instance.new("Highlight", targetChar)
+flashHl.FillColor, flashHl.OutlineColor = PARTICLE_MAIN, Color3.new(1, 1, 1)
+flashHl.FillTransparency, flashHl.OutlineTransparency = 0.25, 0
+TweenService:Create(flashHl, TweenInfo.new(0.35), { FillTransparency = 1, OutlineTransparency = 1 }):Play()
+Debris:AddItem(flashHl, 0.36); Debris:AddItem(att, 1.0)
+end
+local function triggerHitFeedback(targetChar)
+if cfg.hitSound then
+hitSfx.SoundId = HIT_SOUNDS[cfg.hitSoundName] or HIT_SOUNDS["Rust Crunch"]
+hitSfx.TimePosition = 0
+SoundService:PlayLocalSound(hitSfx)
+end
+if cfg.hitEffect then
+local mPos = UIS:GetMouseLocation()
+hitCross.Position, hitCross.Visible, hitCross.Size = UDim2.fromOffset(mPos.X, mPos.Y), true, UDim2.fromOffset(30, 30)
+for _, l in ipairs(crossLines) do
+l.BackgroundTransparency = 0
+TweenService:Create(l, TweenInfo.new(0.22), {BackgroundTransparency = 1}):Play()
+end
+TweenService:Create(hitCross, TweenInfo.new(0.22), {Size = UDim2.fromOffset(16, 16)}):Play()
+task.delay(0.23, function() if hitCross and hitCross.Parent then hitCross.Visible = false end end)
+end
+if targetChar then spawn3DHitEffect(targetChar) end
+end
+local fovCircle = Instance.new("Frame", gui)
+fovCircle.AnchorPoint, fovCircle.Size, fovCircle.BackgroundTransparency, fovCircle.Visible = Vector2.new(0.5, 0.5), UDim2.fromOffset(cfg.fovRadius * 2, cfg.fovRadius * 2), 1, cfg.showFov
+Instance.new("UICorner", fovCircle).CornerRadius = UDim.new(1, 0)
+local fovStroke = Instance.new("UIStroke", fovCircle)
+fovStroke.Color, fovStroke.Thickness, fovStroke.Transparency = ACCENT, 1, 0.45
+local main = Instance.new("Frame", gui)
+main.Size, main.Position = UDim2.fromOffset(475, 455), UDim2.new(0.5, -237, 0.5, -227)
+main.BackgroundColor3, main.BorderSizePixel, main.Active, main.Draggable = BG_DARK, 0, true, true
+Instance.new("UIStroke", main).Color = BORDER
+local topLine = Instance.new("Frame", main)
+topLine.Size, topLine.BackgroundColor3, topLine.BorderSizePixel = UDim2.new(1, 0, 0, 2), ACCENT, 0
+local topBar = Instance.new("Frame", main)
+topBar.Size, topBar.Position, topBar.BackgroundColor3, topBar.BorderSizePixel = UDim2.new(1, 0, 0, 30), UDim2.fromOffset(0, 2), BG_PANEL, 0
+local title = Instance.new("TextLabel", topBar)
+title.Size, title.Position, title.BackgroundTransparency = UDim2.new(1, -16, 1, 0), UDim2.fromOffset(10, 0), 1
+title.Text = "Elisey.dll  //  V20  [" .. binds.menu.label .. "]"
+title.TextColor3, title.Font, title.TextSize, title.TextXAlignment = Color3.fromRGB(232, 232, 240), Enum.Font.Code, 13, Enum.TextXAlignment.Left
+local tabBar = Instance.new("Frame", main)
+tabBar.Size, tabBar.Position, tabBar.BackgroundColor3, tabBar.BorderSizePixel = UDim2.new(1, -16, 0, 28), UDim2.fromOffset(8, 38), BG_PANEL, 0
+Instance.new("UIStroke", tabBar).Color = BORDER
+local content = Instance.new("Frame", main)
+content.Size, content.Position, content.BackgroundColor3, content.BorderSizePixel = UDim2.new(1, -16, 1, -80), UDim2.fromOffset(8, 72), BG_PANEL, 0
+Instance.new("UIStroke", content).Color = BORDER
+local pages, tabBtns = {}, {}
+local tabNames = {"ESP", "AIM", "PLAYER", "MISC"}
+for i, name in ipairs(tabNames) do
+local w = 1 / #tabNames
+local btn = Instance.new("TextButton", tabBar)
+btn.Size, btn.Position = UDim2.new(w, 0, 1, 0), UDim2.new(w * (i - 1), 0, 0, 0)
+btn.BackgroundColor3, btn.BorderSizePixel, btn.Text = (i == 1 and BG_ELEM or BG_PANEL), 0, name
+btn.TextColor3 = i == 1 and ACCENT or Color3.fromRGB(145, 145, 160)
+btn.Font, btn.TextSize, btn.AutoButtonColor = Enum.Font.Code, 13, false
+local ind = Instance.new("Frame", btn)
+ind.Name, ind.Size, ind.Position = "Ind", UDim2.new(1, 0, 0, 2), UDim2.new(0, 0, 1, -2)
+ind.BackgroundColor3, ind.BorderSizePixel, ind.Visible = ACCENT, 0, (i == 1)
+local page = Instance.new("ScrollingFrame", content)
+page.Size, page.Position, page.BackgroundTransparency, page.BorderSizePixel = UDim2.new(1, -12, 1, -12), UDim2.fromOffset(6, 6), 1, 0
+page.ScrollBarThickness, page.ScrollBarImageColor3 = 2, ACCENT
+page.CanvasSize, page.AutomaticCanvasSize, page.Visible = UDim2.new(0, 0, 0, 0), Enum.AutomaticSize.Y, (i == 1)
+table.insert(themeUpdaters, function() page.ScrollBarImageColor3 = ACCENT end)
+local list = Instance.new("UIListLayout", page)
+list.Padding, list.SortOrder = UDim.new(0, 5), Enum.SortOrder.LayoutOrder
+pages[name], tabBtns[name] = page, btn
+btn.MouseButton1Click:Connect(function()
+for k, p in pairs(pages) do
+local active = (k == name)
+p.Visible = active
+tabBtns[k].BackgroundColor3 = active and BG_ELEM or BG_PANEL
+tabBtns[k].TextColor3 = active and ACCENT or Color3.fromRGB(145, 145, 160)
+tabBtns[k].Ind.Visible = active
+end
+end)
+end
+local function formatInputName(inp)
+if inp.UserInputType == Enum.UserInputType.Keyboard then return inp.KeyCode.Name
+elseif inp.UserInputType == Enum.UserInputType.MouseButton1 then return "LMB"
+elseif inp.UserInputType == Enum.UserInputType.MouseButton2 then return "RMB"
+elseif inp.UserInputType == Enum.UserInputType.MouseButton3 then return "MMB" end
+return nil
+end
+local function isBindDown(b)
+return (b.kind == "KeyCode" and UIS:IsKeyDown(b.value)) or (b.kind == "UserInputType" and UIS:IsMouseButtonPressed(b.value))
+end
+local function matchesBind(inp, b)
+return (b.kind == "KeyCode" and inp.UserInputType == Enum.UserInputType.Keyboard and inp.KeyCode == b.value)
+or (b.kind == "UserInputType" and inp.UserInputType == b.value)
+end
+local function addCheck(parent, text, state, callback)
+local row = Instance.new("TextButton", parent)
+row.Size, row.BackgroundColor3, row.BackgroundTransparency, row.BorderSizePixel, row.Text, row.AutoButtonColor = UDim2.new(1, -4, 0, 25), BG_ELEM, 0.45, 0, "", false
+local box = Instance.new("Frame", row)
+box.Size, box.Position, box.BackgroundColor3, box.BorderSizePixel = UDim2.fromOffset(12, 12), UDim2.fromOffset(8, 6), state and ACCENT or Color3.fromRGB(22, 22, 28), 0
+local st = Instance.new("UIStroke", box)
+st.Color, st.Thickness = state and ACCENT or BORDER, 1
+local lbl = Instance.new("TextLabel", row)
+lbl.Size, lbl.Position, lbl.BackgroundTransparency = UDim2.new(1, -30, 1, 0), UDim2.fromOffset(28, 0), 1
+lbl.Text, lbl.TextColor3 = text, state and Color3.fromRGB(238, 238, 245) or Color3.fromRGB(160, 160, 175)
+lbl.Font, lbl.TextSize, lbl.TextXAlignment = Enum.Font.Code, 13, Enum.TextXAlignment.Left
+local function setVisual(s)
+state = s
+box.BackgroundColor3 = state and ACCENT or Color3.fromRGB(22, 22, 28)
+st.Color = state and ACCENT or BORDER
+lbl.TextColor3 = state and Color3.fromRGB(238, 238, 245) or Color3.fromRGB(160, 160, 175)
+end
+table.insert(themeUpdaters, function() setVisual(state) end)
+row.MouseButton1Click:Connect(function() setVisual(not state); callback(state) end)
+return setVisual
+end
+local function addKeybind(parent, text, bindKey, onChanged)
+local row = Instance.new("Frame", parent)
+row.Size, row.BackgroundColor3, row.BackgroundTransparency, row.BorderSizePixel = UDim2.new(1, -4, 0, 25), BG_ELEM, 0.45, 0
+local lbl = Instance.new("TextLabel", row)
+lbl.Size, lbl.Position, lbl.BackgroundTransparency, lbl.Text = UDim2.new(1, -95, 1, 0), UDim2.fromOffset(8, 0), 1, text
+lbl.TextColor3, lbl.Font, lbl.TextSize, lbl.TextXAlignment = Color3.fromRGB(220, 220, 230), Enum.Font.Code, 13, Enum.TextXAlignment.Left
+local keyBtn = Instance.new("TextButton", row)
+keyBtn.Size, keyBtn.Position, keyBtn.BackgroundColor3, keyBtn.BorderSizePixel = UDim2.fromOffset(78, 19), UDim2.new(1, -84, 0.5, -9), Color3.fromRGB(30, 30, 38), 0
+keyBtn.Text, keyBtn.TextColor3, keyBtn.Font, keyBtn.TextSize = "[" .. binds[bindKey].label .. "]", ACCENT, Enum.Font.Code, 12
+Instance.new("UIStroke", keyBtn).Color = BORDER
+table.insert(themeUpdaters, function() keyBtn.TextColor3 = ACCENT end)
+keyBtn.MouseButton1Click:Connect(function()
+waitingBindFor = { key = bindKey, btn = keyBtn, callback = onChanged }
+keyBtn.Text, keyBtn.TextColor3 = "[ ... ]", Color3.new(1, 1, 1)
+end)
+end
+local function addCycle(parent, text, options, currentIndex, callback)
+local row = Instance.new("TextButton", parent)
+row.Size, row.BackgroundColor3, row.BackgroundTransparency, row.BorderSizePixel, row.Text, row.AutoButtonColor = UDim2.new(1, -4, 0, 25), BG_ELEM, 0.45, 0, "", false
+local lbl = Instance.new("TextLabel", row)
+lbl.Size, lbl.Position, lbl.BackgroundTransparency = UDim2.new(1, -12, 1, 0), UDim2.fromOffset(8, 0), 1
+lbl.Text, lbl.TextColor3, lbl.Font, lbl.TextSize, lbl.TextXAlignment = string.format("%s: [ %s ]", text, options[currentIndex]), ACCENT, Enum.Font.Code, 13, Enum.TextXAlignment.Left
+table.insert(themeUpdaters, function() lbl.TextColor3 = ACCENT end)
+row.MouseButton1Click:Connect(function()
+currentIndex = (currentIndex % #options) + 1
+lbl.Text = string.format("%s: [ %s ]", text, options[currentIndex])
+callback(options[currentIndex])
+end)
+return function(newIdx)
+currentIndex = newIdx
+lbl.Text = string.format("%s: [ %s ]", text, options[currentIndex])
+end
+end
+local function addStepper(parent, text, minVal, maxVal, step, current, suffix, callback)
+local row = Instance.new("Frame", parent)
+row.Size, row.BackgroundColor3, row.BackgroundTransparency, row.BorderSizePixel = UDim2.new(1, -4, 0, 26), BG_ELEM, 0.45, 0
+local lbl = Instance.new("TextLabel", row)
+lbl.Size, lbl.Position, lbl.BackgroundTransparency = UDim2.new(1, -74, 1, 0), UDim2.fromOffset(8, 0), 1
+lbl.Text, lbl.TextColor3, lbl.Font, lbl.TextSize, lbl.TextXAlignment = string.format("%s: %s%s", text, tostring(current), suffix), Color3.fromRGB(220, 220, 230), Enum.Font.Code, 13, Enum.TextXAlignment.Left
+local function makeBtn(txt, xOff)
+local b = Instance.new("TextButton", row)
+b.Size, b.Position, b.BackgroundColor3, b.BorderSizePixel = UDim2.fromOffset(22, 20), UDim2.new(1, xOff, 0.5, -10), Color3.fromRGB(30, 30, 38), 0
+b.Text, b.TextColor3, b.Font, b.TextSize = txt, ACCENT, Enum.Font.Code, 14
+Instance.new("UIStroke", b).Color = BORDER
+table.insert(themeUpdaters, function() b.TextColor3 = ACCENT end)
+return b
+end
+local minus, plus = makeBtn("-", -54), makeBtn("+", -28)
+local function update(val)
+current = math.clamp(math.floor(val * 100 + 0.5) / 100, minVal, maxVal)
+lbl.Text = string.format("%s: %s%s", text, tostring(current), suffix)
+callback(current)
+end
+minus.MouseButton1Click:Connect(function() update(current - step) end)
+plus.MouseButton1Click:Connect(function() update(current + step) end)
+end
+-- ВКЛАДКА ESP
+local setEspToggleVisual = addCheck(pages["ESP"], "Enable ESP (Master)", cfg.espEnabled, function(v) cfg.espEnabled = v end)
+addKeybind(pages["ESP"], "ESP Toggle Bind", "espToggle")
+addCheck(pages["ESP"], "2D Box (Double Outline)", cfg.box, function(v) cfg.box = v end)
+addCheck(pages["ESP"], "Box Fill", cfg.fill, function(v) cfg.fill = v end)
+addCheck(pages["ESP"], "Chams (3D Through Walls)", cfg.chams, function(v) cfg.chams = v end)
+addCheck(pages["ESP"], "Skeleton ESP (R6/R15)", cfg.skeleton, function(v) cfg.skeleton = v end)
+addCheck(pages["ESP"], "Head Dot", cfg.headDot, function(v) cfg.headDot = v end)
+addCheck(pages["ESP"], "Off-Screen Arrows", cfg.offscreenArrows, function(v) cfg.offscreenArrows = v end)
+addCheck(pages["ESP"], "2D Mini-Radar", cfg.radar, function(v) cfg.radar = v; radarFrame.Visible = v end)
+addCheck(pages["ESP"], "Item / Loot ESP", cfg.lootEsp, function(v)
+cfg.lootEsp = v
+if not v then
+for obj, data in pairs(lootVisuals) do if data.lbl then data.lbl:Destroy() end end
+lootVisuals = {}
+end
+end)
+addCheck(pages["ESP"], "Tracers", cfg.tracers, function(v) cfg.tracers = v end)
+addCheck(pages["ESP"], "Name / HP / Dist", cfg.info, function(v) cfg.info = v end)
+addCheck(pages["ESP"], "Weapon ESP (Tool)", cfg.weaponEsp, function(v) cfg.weaponEsp = v end)
+addCheck(pages["ESP"], "Visible Color Check", cfg.visCheckEsp, function(v) cfg.visCheckEsp = v end)
+addCheck(pages["ESP"], "Use Team Color", cfg.useTeamColor, function(v) cfg.useTeamColor = v end)
+addStepper(pages["ESP"], "Max Distance", 100, 3000, 100, cfg.maxEspDist, "m", function(v) cfg.maxEspDist = v end)
+-- ВКЛАДКА AIM
+addCheck(pages["AIM"], "Aim Assist (Hold Bind)", cfg.aim, function(v) cfg.aim = v end)
+addKeybind(pages["AIM"], "Aim Assist Bind", "aim")
+addCheck(pages["AIM"], "Hitbox Expander (Root + Head)", cfg.hitboxExpand, function(v) cfg.hitboxExpand = v; if not v then restoreHitboxes() end end)
+addStepper(pages["AIM"], "Hitbox Size", 2, 16, 1, cfg.hitboxSize, "", function(v) cfg.hitboxSize = v end)
+addCheck(pages["AIM"], "Velocity Prediction", cfg.prediction, function(v) cfg.prediction = v end)
+addStepper(pages["AIM"], "Prediction Factor", 0.02, 0.35, 0.02, cfg.predAmount, "", function(v) cfg.predAmount = v end)
+addCheck(pages["AIM"], "Triggerbot (Auto Fire)", cfg.triggerbot, function(v) cfg.triggerbot = v end)
+addCheck(pages["AIM"], "Flick Assist [Click LMB]", cfg.flickOnShot, function(v) cfg.flickOnShot = v end)
+addCheck(pages["AIM"], "Target Snap Line", cfg.snapLine, function(v) cfg.snapLine = v end)
+addCycle(pages["AIM"], "Target Part", {"Head", "UpperTorso", "HumanoidRootPart"}, 1, function(val) cfg.aimPart = val end)
+addCheck(pages["AIM"], "Wall Check (Raycast)", cfg.wallCheck, function(v) cfg.wallCheck = v end)
+addCheck(pages["AIM"], "Draw FOV", cfg.showFov, function(v) cfg.showFov = v; fovCircle.Visible = v end)
+addStepper(pages["AIM"], "FOV Size", 40, 350, 15, cfg.fovRadius, "px", function(v) cfg.fovRadius = v; fovCircle.Size = UDim2.fromOffset(v * 2, v * 2) end)
+addStepper(pages["AIM"], "Smooth", 0.05, 0.6, 0.05, cfg.smooth, "", function(v) cfg.smooth = v end)
+-- ВКЛАДКА PLAYER
+addCheck(pages["PLAYER"], "Hacker Skin (MC Glasses + Shirt)", cfg.hackerSkin, function(v) cfg.hackerSkin = v; applyMyCharacterStyle() end)
+addStepper(pages["PLAYER"], "WalkSpeed", 16, 120, 4, cfg.walkSpeed, "", function(v) cfg.walkSpeed = v end)
+addStepper(pages["PLAYER"], "JumpPower", 50, 200, 10, cfg.jumpPower, "", function(v) cfg.jumpPower = v end)
+addCheck(pages["PLAYER"], "Infinite Jump", cfg.infJump, function(v) cfg.infJump = v end)
+local setFlyVisual = addCheck(pages["PLAYER"], "Fly Mode", cfg.fly, function(v) cfg.fly = v; if not v then stopFly() end end)
+addKeybind(pages["PLAYER"], "Fly Toggle Bind", "fly")
+addStepper(pages["PLAYER"], "Fly Speed", 20, 200, 10, cfg.flySpeed, "", function(v) cfg.flySpeed = v end)
+addCheck(pages["PLAYER"], "Dash (Рывок)", cfg.dash, function(v) cfg.dash = v end)
+addKeybind(pages["PLAYER"], "Dash Bind", "dash")
+local setSpinVisual = addCheck(pages["PLAYER"], "Spinbot (Крутилка)", cfg.spinbot, function(v) cfg.spinbot = v end)
+addKeybind(pages["PLAYER"], "Spinbot Toggle Bind", "spin")
+addStepper(pages["PLAYER"], "Spin Speed", 5, 100, 5, cfg.spinSpeed, "", function(v) cfg.spinSpeed = v end)
+local setNoclipVisual = addCheck(pages["PLAYER"], "Noclip (Walls Only)", cfg.noclip, function(v) cfg.noclip = v; if not v then restoreNoclipState() end end)
+addKeybind(pages["PLAYER"], "Noclip Toggle Bind", "noclip")
+addCheck(pages["PLAYER"], "Jump Wave Rings (Only Jump)", cfg.jumpRings, function(v) cfg.jumpRings = v end)
+-- ВКЛАДКА MISC
+local setSkyCycleVisual
+local function applyVisualTheme(mode)
+cfg.theme = mode
+local isBlack = (mode == "Black")
+ACCENT = isBlack and Color3.fromRGB(235, 235, 242) or Color3.fromRGB(255, 85, 175)
+ACCENT_DIM = isBlack and Color3.fromRGB(55, 55, 65) or Color3.fromRGB(160, 45, 105)
+ACCENT_DARK = isBlack and Color3.fromRGB(25, 25, 32) or Color3.fromRGB(130, 28, 82)
+PARTICLE_MAIN = isBlack and Color3.fromRGB(15, 15, 20) or Color3.fromRGB(255, 70, 170)
+PARTICLE_SEC = isBlack and Color3.fromRGB(215, 215, 225) or Color3.fromRGB(255, 200, 235)
+topLine.BackgroundColor3 = ACCENT
+wmTop.BackgroundColor3 = ACCENT
+kbTop.BackgroundColor3 = ACCENT
+radarTop.BackgroundColor3 = ACCENT
+rLabel.TextColor3 = ACCENT
+kbHeader.TextColor3 = ACCENT
+fovStroke.Color = ACCENT
+snapLine.BackgroundColor3 = ACCENT
+for _, p in ipairs(chBoxes) do p.BackgroundColor3 = ACCENT end
+for _, l in ipairs(crossLines) do l.BackgroundColor3 = ACCENT end
+for k, btn in pairs(tabBtns) do
+btn.Ind.BackgroundColor3 = ACCENT
+if pages[k].Visible then btn.TextColor3 = ACCENT end
+end
+for _, fn in ipairs(themeUpdaters) do fn() end
+applyMyCharacterStyle()
+if isBlack and cfg.skyTheme ~= "Noir Black" then
+cfg.skyTheme = "Noir Black"
+if setSkyCycleVisual then setSkyCycleVisual(4) end
+applyCustomSky()
+elseif not isBlack and cfg.skyTheme == "Noir Black" then
+cfg.skyTheme = "Anime Sakura"
+if setSkyCycleVisual then setSkyCycleVisual(1) end
+applyCustomSky()
+end
+end
+addCycle(pages["MISC"], "Visual Theme", {"Pink", "Black"}, 1, function(val) applyVisualTheme(val) end)
+addCheck(pages["MISC"], "Bullet Tracers (При выстреле)", cfg.bulletTracers, function(v) cfg.bulletTracers = v end)
+addCheck(pages["MISC"], "Hit Sound", cfg.hitSound, function(v) cfg.hitSound = v end)
+addCycle(pages["MISC"], "Hit Sound Type", {"Rust Crunch", "Meow", "Skeet Bell", "Rust Headshot", "Cod Marker", "Anime Pop", "Laser Zap"}, 1, function(val)
+cfg.hitSoundName = val
+hitSfx.SoundId = HIT_SOUNDS[val] or HIT_SOUNDS["Rust Crunch"]
+hitSfx.TimePosition = 0
+SoundService:PlayLocalSound(hitSfx)
+end)
+addStepper(pages["MISC"], "Camera FOV", 70, 120, 5, cfg.camFov, "", function(v) cfg.camFov = v end)
+local setFreecamVisual = addCheck(pages["MISC"], "Freecam (Свободная камера)", cfg.freecam, function(v) toggleFreecam(v) end)
+addKeybind(pages["MISC"], "Freecam Toggle Bind", "freecam")
+addCheck(pages["MISC"], "Custom Aesthetic Sky", cfg.customSky, function(v) cfg.customSky = v; applyCustomSky() end)
+setSkyCycleVisual = addCycle(pages["MISC"], "Sky Theme", {"Anime Sakura", "Anime Midnight", "Pink Night", "Noir Black"}, 1, function(val) cfg.skyTheme = val; applyCustomSky() end)
+addKeybind(pages["MISC"], "Menu Toggle Bind", "menu", function(newLabel) title.Text = "Elisey.dll  //  V20  [" .. newLabel .. "]" end)
+addCheck(pages["MISC"], "Watermark (Elisey.dll)", cfg.watermark, function(v) cfg.watermark = v; wmFrame.Visible = v end)
+addCheck(pages["MISC"], "Keybind List", cfg.keybinds, function(v) cfg.keybinds = v; kbFrame.Visible = v end)
+addCheck(pages["MISC"], "Team Check", cfg.teamCheck, function(v) cfg.teamCheck = v end)
+addCheck(pages["MISC"], "3D Blood & Stars", cfg.hit3D, function(v) cfg.hit3D = v end)
+addCheck(pages["MISC"], "Hit Logs", cfg.hitLogs, function(v) cfg.hitLogs = v end)
+addCheck(pages["MISC"], "Hit Marker Effect", cfg.hitEffect, function(v) cfg.hitEffect = v end)
+addCheck(pages["MISC"], "Center Crosshair", cfg.crosshair, function(v) cfg.crosshair = v; chHolder.Visible = v end)
+local unloadBtn = Instance.new("TextButton", pages["MISC"])
+unloadBtn.Size, unloadBtn.BackgroundColor3, unloadBtn.BorderSizePixel = UDim2.new(1, -4, 0, 26), Color3.fromRGB(28, 20, 26), 0
+unloadBtn.Text, unloadBtn.TextColor3, unloadBtn.Font, unloadBtn.TextSize = "[ UNLOAD ]", ACCENT, Enum.Font.Code, 13
+local uStroke = Instance.new("UIStroke", unloadBtn)
+uStroke.Color = ACCENT
+table.insert(themeUpdaters, function() unloadBtn.TextColor3 = ACCENT; uStroke.Color = ACCENT end)
+bind(UIS.InputBegan:Connect(function(inp, gp)
+if cfg.unloaded then return end
+if waitingBindFor then
+local name = formatInputName(inp)
+if name then
+local target = waitingBindFor
+waitingBindFor = nil
+if inp.KeyCode == Enum.KeyCode.Escape then
+target.btn.Text, target.btn.TextColor3 = "[" .. binds[target.key].label .. "]", ACCENT; return
+end
+binds[target.key] = (inp.UserInputType == Enum.UserInputType.Keyboard)
+and { kind = "KeyCode", value = inp.KeyCode, label = name }
+or { kind = "UserInputType", value = inp.UserInputType, label = name }
+target.btn.Text, target.btn.TextColor3 = "[" .. name .. "]", ACCENT
+if target.callback then target.callback(name) end
+end
+return
+end
+if matchesBind(inp, binds.menu) or inp.KeyCode == Enum.KeyCode.RightShift then main.Visible = not main.Visible; return end
+if not gp and matchesBind(inp, binds.espToggle) then cfg.espEnabled = not cfg.espEnabled; setEspToggleVisual(cfg.espEnabled); return end
+if not gp and matchesBind(inp, binds.spin) then cfg.spinbot = not cfg.spinbot; setSpinVisual(cfg.spinbot); return end
+if not gp and matchesBind(inp, binds.fly) then
+cfg.fly = not cfg.fly; setFlyVisual(cfg.fly)
+if not cfg.fly then stopFly() end
+return
+end
+if not gp and matchesBind(inp, binds.dash) then doDash(); return end
+if not gp and matchesBind(inp, binds.freecam) then
+toggleFreecam(not cfg.freecam); setFreecamVisual(cfg.freecam); return
+end
+if not gp and matchesBind(inp, binds.noclip) then
+cfg.noclip = not cfg.noclip; setNoclipVisual(cfg.noclip)
+if not cfg.noclip then restoreNoclipState() end
+return
+end
+if not gp and inp.UserInputType == Enum.UserInputType.MouseButton1 then
+local hasTool = lp.Character and lp.Character:FindFirstChildOfClass("Tool")
+if hasTool then
+lastShotTime = tick()
+spawnBulletTracer()
+end
+if cfg.flickOnShot and not main.Visible and currentBestTarget and currentBestTarget.Parent then
+local cam = workspace.CurrentCamera
+if cam then
+local vel = cfg.prediction and currentBestTarget.AssemblyLinearVelocity * cfg.predAmount or Vector3.zero
+cam.CFrame = cam.CFrame:Lerp(CFrame.new(cam.CFrame.Position, currentBestTarget.Position + vel), math.clamp(cfg.smooth * 2.5, 0.15, 0.85))
+end
+end
+end
+end))
+local logBox = Instance.new("Frame", gui)
+logBox.Size, logBox.Position, logBox.BackgroundTransparency = UDim2.fromOffset(340, 220), UDim2.new(0.5, -170, 0.74, 0), 1
+local logLayout = Instance.new("UIListLayout", logBox)
+logLayout.HorizontalAlignment, logLayout.Padding = Enum.HorizontalAlignment.Center, UDim.new(0, 4)
+local function showLog(name, dmg, hp, targetChar)
+triggerHitFeedback(targetChar)
+if not cfg.hitLogs or cfg.unloaded then return end
+local isBlack = (cfg.theme == "Black")
+local badge = Instance.new("Frame", logBox)
+badge.Size, badge.BackgroundColor3, badge.BackgroundTransparency, badge.BorderSizePixel = UDim2.fromOffset(315, 24), isBlack and Color3.fromRGB(10, 10, 13) or Color3.fromRGB(22, 12, 19), 0.08, 0
+local st = Instance.new("UIStroke", badge)
+st.Color, st.Thickness = ACCENT, 1
+local leftBar = Instance.new("Frame", badge)
+leftBar.Size, leftBar.BackgroundColor3, leftBar.BorderSizePixel = UDim2.new(0, 3, 1, 0), ACCENT, 0
+local lbl = Instance.new("TextLabel", badge)
+lbl.Size, lbl.Position, lbl.BackgroundTransparency = UDim2.new(1, -12, 1, 0), UDim2.fromOffset(8, 0), 1
+lbl.Font, lbl.TextSize, lbl.TextXAlignment = Enum.Font.Code, 12, Enum.TextXAlignment.Left
+lbl.TextColor3 = isBlack and Color3.fromRGB(235, 235, 242) or Color3.fromRGB(255, 215, 238)
+lbl.Text = (hp <= 0) and string.format("[KILL] %s (-%d HP)", name, math.floor(dmg)) or string.format("[HIT] %s  -%d HP  (%d left)", name, math.floor(dmg), math.floor(hp))
+task.delay(2.2, function()
+if not badge or not badge.Parent then return end
+TweenService:Create(badge, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+TweenService:Create(st, TweenInfo.new(0.3), {Transparency = 1}):Play()
+TweenService:Create(leftBar, TweenInfo.new(0.3), {BackgroundTransparency = 1}):Play()
+TweenService:Create(lbl, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+task.wait(0.3)
+if badge and badge.Parent then badge:Destroy() end
+end)
+end
+local function isEnemy(p) return p ~= lp and (lp.Team == nil or p.Team ~= lp.Team) end
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+local function isPartVisible(targetChar, targetPart)
+local myChar = lp.Character
+local originPart = (myChar and myChar:FindFirstChild("Head")) or workspace.CurrentCamera
+if not originPart then return false end
+rayParams.FilterDescendantsInstances = {myChar, targetChar, workspace.CurrentCamera}
+return workspace:Raycast(originPart.Position, targetPart.Position - originPart.Position, rayParams) == nil
+end
+local R15_BONES = {
+{a="Head",b="UpperTorso"},{a="UpperTorso",b="LowerTorso"},{a="UpperTorso",b="LeftUpperArm"},{a="LeftUpperArm",b="LeftLowerArm"},
+{a="LeftLowerArm",b="LeftHand"},{a="UpperTorso",b="RightUpperArm"},{a="RightUpperArm",b="RightLowerArm"},{a="RightLowerArm",b="RightHand"},
+{a="LowerTorso",b="LeftUpperLeg"},{a="LeftUpperLeg",b="LeftLowerLeg"},{a="LeftLowerLeg",b="LeftFoot"},{a="LowerTorso",b="RightUpperLeg"},
+{a="RightUpperLeg",b="RightLowerLeg"},{a="RightLowerLeg",b="RightFoot"}
+}
+local R6_BONES = {
+{a="Head",b="Torso"},{a="Torso",b="Left Arm"},{a="Torso",b="Right Arm"},{a="Torso",b="Left Leg"},{a="Torso",b="Right Leg"}
+}
+local function createVisual(p)
+if visuals[p] then return visuals[p] end
+local box = Instance.new("Frame", visualLayer)
+box.BackgroundTransparency, box.BorderSizePixel, box.Visible = 0.85, 0, false
+local outerBlack = Instance.new("UIStroke", box)
+outerBlack.Color, outerBlack.Thickness, outerBlack.ApplyStrokeMode = Color3.new(0, 0, 0), 2.4, Enum.ApplyStrokeMode.Border
+local innerBox = Instance.new("Frame", box)
+innerBox.Size, innerBox.BackgroundTransparency, innerBox.BorderSizePixel = UDim2.new(1, 0, 1, 0), 1, 0
+local bStroke = Instance.new("UIStroke", innerBox)
+bStroke.Thickness, bStroke.ApplyStrokeMode = 1.2, Enum.ApplyStrokeMode.Border
+local hpBg = Instance.new("Frame", visualLayer)
+hpBg.BackgroundColor3, hpBg.BorderSizePixel, hpBg.Visible = Color3.fromRGB(15, 15, 18), 0, false
+local hpBar = Instance.new("Frame", hpBg)
+hpBar.BorderSizePixel, hpBar.AnchorPoint, hpBar.Position, hpBar.Size = 0, Vector2.new(0, 1), UDim2.new(0, 0, 1, 0), UDim2.new(1, 0, 1, 0)
+local topLbl = Instance.new("TextLabel", visualLayer)
+topLbl.BackgroundTransparency, topLbl.Font, topLbl.TextSize, topLbl.TextStrokeTransparency = 1, Enum.Font.Code, 12, 0.25
+topLbl.TextColor3, topLbl.Size, topLbl.AnchorPoint, topLbl.Visible = Color3.fromRGB(245, 245, 250), UDim2.fromOffset(220, 15), Vector2.new(0.5, 1), false
+local botLbl = Instance.new("TextLabel", visualLayer)
+botLbl.BackgroundTransparency, botLbl.Font, botLbl.TextSize, botLbl.TextStrokeTransparency = 1, Enum.Font.Code, 11, 0.25
+botLbl.TextColor3, botLbl.Size, botLbl.AnchorPoint, botLbl.Visible = ACCENT, UDim2.fromOffset(180, 14), Vector2.new(0.5, 0), false
+local tracer = Instance.new("Frame", visualLayer)
+tracer.BorderSizePixel, tracer.AnchorPoint, tracer.BackgroundTransparency, tracer.Visible = 0, Vector2.new(0.5, 0.5), 0.35, false
+local headDot = Instance.new("Frame", visualLayer)
+headDot.AnchorPoint, headDot.Size, headDot.BorderSizePixel, headDot.Visible = Vector2.new(0.5, 0.5), UDim2.fromOffset(5, 5), 0, false
+Instance.new("UICorner", headDot).CornerRadius = UDim.new(1, 0)
+local arrow = Instance.new("TextLabel", visualLayer)
+arrow.AnchorPoint, arrow.Size, arrow.BackgroundTransparency = Vector2.new(0.5, 0.5), UDim2.fromOffset(16, 16), 1
+arrow.Font, arrow.TextSize, arrow.Text, arrow.Visible = Enum.Font.Code, 15, "▲", false
+local radarDot = Instance.new("Frame", radarFrame)
+radarDot.AnchorPoint, radarDot.Size, radarDot.BorderSizePixel, radarDot.Visible = Vector2.new(0.5, 0.5), UDim2.fromOffset(6, 6), 0, false
+Instance.new("UICorner", radarDot).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", radarDot).Thickness = 0.8
+local bones = {}
+for i = 1, 14 do
+local line = Instance.new("Frame", visualLayer)
+line.AnchorPoint, line.BorderSizePixel, line.Visible = Vector2.new(0.5, 0.5), 0, false
+bones[i] = line
+end
+visuals[p] = { box=box, stroke=bStroke, outerBlack=outerBlack, hpBg=hpBg, hpBar=hpBar, topLbl=topLbl, botLbl=botLbl, tracer=tracer, headDot=headDot, arrow=arrow, radarDot=radarDot, bones=bones }
+return visuals[p]
+end
+local function hideVisual(v, char)
+if v then
+v.box.Visible, v.hpBg.Visible, v.topLbl.Visible, v.botLbl.Visible, v.tracer.Visible, v.headDot.Visible, v.arrow.Visible, v.radarDot.Visible = false, false, false, false, false, false, false, false
+for i = 1, 14 do v.bones[i].Visible = false end
+end
+if char and char:FindFirstChild("EliseyChams") then char.EliseyChams:Destroy() end
+end
+local function removeVisual(p)
+local v = visuals[p]
+if v then
+v.box:Destroy(); v.hpBg:Destroy(); v.topLbl:Destroy(); v.botLbl:Destroy(); v.tracer:Destroy(); v.headDot:Destroy(); v.arrow:Destroy(); v.radarDot:Destroy()
+for i = 1, 14 do v.bones[i]:Destroy() end
+visuals[p] = nil
+end
+if p.Character and p.Character:FindFirstChild("EliseyChams") then p.Character.EliseyChams:Destroy() end
+end
+local fpsTimer, frameCount, lootTimer, trigCooldown = 0, 0, 0, 0
+bind(RunService.RenderStepped:Connect(function(dt)
+if cfg.unloaded then return end
+local cam = workspace.CurrentCamera
+if not cam then return end
+cam.FieldOfView = cfg.camFov
+local myChar = lp.Character
+local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+if myHum and myHum.Health > 0 then
+if cfg.walkSpeed ~= 16 then myHum.WalkSpeed = cfg.walkSpeed end
+if cfg.jumpPower ~= 50 then myHum.UseJumpPower = true; myHum.JumpPower = cfg.jumpPower end
+end
+if cfg.freecam and freecamCF then
+local moveVec = Vector3.zero
+if UIS:IsKeyDown(Enum.KeyCode.W) then moveVec = moveVec + freecamCF.LookVector end
+if UIS:IsKeyDown(Enum.KeyCode.S) then moveVec = moveVec - freecamCF.LookVector end
+if UIS:IsKeyDown(Enum.KeyCode.D) then moveVec = moveVec + freecamCF.RightVector end
+if UIS:IsKeyDown(Enum.KeyCode.A) then moveVec = moveVec - freecamCF.RightVector end
+if UIS:IsKeyDown(Enum.KeyCode.E) then moveVec = moveVec + Vector3.new(0, 1, 0) end
+if UIS:IsKeyDown(Enum.KeyCode.Q) then moveVec = moveVec - Vector3.new(0, 1, 0) end
+local spd = UIS:IsKeyDown(Enum.KeyCode.LeftShift) and 110 or 45
+freecamCF = freecamCF + (moveVec * spd * dt)
+cam.CFrame = freecamCF
+end
+if cfg.fly and myRoot and myHum and myHum.Health > 0 and not cfg.freecam then
+myHum.PlatformStand = true
+if not flyVel then
+flyVel = Instance.new("BodyVelocity", myRoot)
+flyVel.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+end
+if not flyGyro then
+flyGyro = Instance.new("BodyGyro", myRoot)
+flyGyro.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+flyGyro.P = 9e4
+end
+local dir = Vector3.zero
+if UIS:IsKeyDown(Enum.KeyCode.W) then dir = dir + cam.CFrame.LookVector end
+if UIS:IsKeyDown(Enum.KeyCode.S) then dir = dir - cam.CFrame.LookVector end
+if UIS:IsKeyDown(Enum.KeyCode.D) then dir = dir + cam.CFrame.RightVector end
+if UIS:IsKeyDown(Enum.KeyCode.A) then dir = dir - cam.CFrame.RightVector end
+if UIS:IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0, 1, 0) end
+if UIS:IsKeyDown(Enum.KeyCode.LeftControl) then dir = dir - Vector3.new(0, 1, 0) end
+flyVel.Velocity = (dir.Magnitude > 0 and dir.Unit * cfg.flySpeed or Vector3.zero)
+flyGyro.CFrame = cam.CFrame
+elseif flyVel or flyGyro then
+stopFly()
+end
+if cfg.spinbot and myRoot and myHum and myHum.Health > 0 then
+myHum.AutoRotate = false
+myRoot.CFrame = myRoot.CFrame * CFrame.Angles(0, math.rad(cfg.spinSpeed), 0)
+elseif myHum and not myHum.AutoRotate then
+myHum.AutoRotate = true
+end
+frameCount = frameCount + 1
+fpsTimer = fpsTimer + dt
+if fpsTimer >= 0.45 then
+if cfg.watermark then
+wmText.Text = string.format("Elisey.dll | %s | %d fps | %s", lp.Name, math.floor(frameCount / fpsTimer), os.date("%H:%M:%S"))
+wmFrame.Size = UDim2.fromOffset(wmText.TextBounds.X + 18, 25)
+end
+if cfg.keybinds then
+local activeLines = {}
+if cfg.aim then table.insert(activeLines, "Aimbot      [" .. binds.aim.label .. "]") end
+if cfg.hitboxExpand then table.insert(activeLines, "Hitboxes    [" .. cfg.hitboxSize .. "]") end
+if cfg.triggerbot then table.insert(activeLines, "Triggerbot  [AUTO]") end
+if cfg.fly then table.insert(activeLines, "Fly Mode    [" .. binds.fly.label .. "]") end
+if cfg.noclip then table.insert(activeLines, "Noclip      [" .. binds.noclip.label .. "]") end
+if cfg.spinbot then table.insert(activeLines, "Spinbot     [" .. binds.spin.label .. "]") end
+if cfg.freecam then table.insert(activeLines, "Freecam     [" .. binds.freecam.label .. "]") end
+kbBody.Text = #activeLines > 0 and table.concat(activeLines, "\n") or "None"
+kbFrame.Size = UDim2.fromOffset(185, 26 + math.max(1, #activeLines) * 14)
+end
+fpsTimer, frameCount = 0, 0
+end
+lootTimer = lootTimer + dt
+if cfg.lootEsp and cfg.espEnabled then
+if lootTimer >= 1.2 then
+lootTimer = 0
+for _, obj in ipairs(workspace:GetDescendants()) do
+if not lootVisuals[obj] and ((obj:IsA("Tool") and not obj.Parent:FindFirstChildOfClass("Humanoid")) or obj:IsA("ProximityPrompt")) then
+local part = obj:IsA("Tool") and obj:FindFirstChild("Handle") or obj.Parent
+if part and part:IsA("BasePart") then
+local lbl = Instance.new("TextLabel", visualLayer)
+lbl.Size, lbl.AnchorPoint, lbl.BackgroundTransparency = UDim2.fromOffset(140, 14), Vector2.new(0.5, 0.5), 1
+lbl.Font, lbl.TextSize, lbl.TextStrokeTransparency = Enum.Font.Code, 11, 0.25
+lbl.Text = "[LOOT] " .. (obj:IsA("Tool") and obj.Name or obj.ObjectText)
+lootVisuals[obj] = { lbl = lbl, part = part }
+end
+end
+end
+end
+for obj, data in pairs(lootVisuals) do
+if not obj or not obj.Parent or not data.part or not data.part.Parent then
+if data.lbl then data.lbl:Destroy() end
+lootVisuals[obj] = nil
+else
+local sp, on = cam:WorldToViewportPoint(data.part.Position)
+data.lbl.Visible = on and sp.Z > 0 and sp.Z < 400
+if data.lbl.Visible then
+data.lbl.Position = UDim2.fromOffset(sp.X, sp.Y)
+data.lbl.TextColor3 = ACCENT
+end
+end
+end
+end
+local vp = cam.ViewportSize
+local aimOrigin2D = (UIS.MouseBehavior == Enum.MouseBehavior.LockCenter) and Vector2.new(vp.X / 2, vp.Y / 2) or UIS:GetMouseLocation()
+fovCircle.Position = UDim2.fromOffset(aimOrigin2D.X, aimOrigin2D.Y)
+chHolder.Position = UDim2.fromOffset(aimOrigin2D.X, aimOrigin2D.Y)
+local bestTargetPart, bestTargetScreen, shortestDist = nil, nil, cfg.fovRadius
+local isBlack = (cfg.theme == "Black")
+local camLook = cam.CFrame.LookVector
+local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
+if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) else flatLook = flatLook.Unit end
+local flatRight = Vector3.new(-flatLook.Z, 0, flatLook.X)
+local radarOrigin = myRoot and myRoot.Position or cam.CFrame.Position
+for _, p in ipairs(Players:GetPlayers()) do
+if p ~= lp then
+local v = createVisual(p)
+local char = p.Character
+local root, head, hum = char and char:FindFirstChild("HumanoidRootPart"), char and char:FindFirstChild("Head"), char and char:FindFirstChildOfClass("Humanoid")
+local allowTeam = (not cfg.teamCheck or isEnemy(p))
+local dist3D = (root and myRoot) and (myRoot.Position - root.Position).Magnitude or 0
+local alive = root and head and hum and hum.Health > 0 and dist3D <= cfg.maxEspDist and allowTeam
+local targetsToExpand = {}
+if char then
+if root then table.insert(targetsToExpand, root) end
+if head then table.insert(targetsToExpand, head) end
+end
+if alive and cfg.hitboxExpand then
+local sz = cfg.hitboxSize
+for _, part in ipairs(targetsToExpand) do
+if part:IsA("BasePart") then
+if not savedHitboxes[part] then
+savedHitboxes[part] = {
+size = part.Size,
+trans = part.Transparency,
+collide = part.CanCollide,
+color = part.Color,
+mat = part.Material
+}
+end
+part.Size = Vector3.new(sz, sz, sz)
+part.Transparency = 0.82
+part.Color = ACCENT
+part.Material = Enum.Material.Neon
+part.CanCollide = false
+end
+end
+else
+for _, part in ipairs(targetsToExpand) do
+if savedHitboxes[part] then
+local d = savedHitboxes[part]
+part.Size, part.Transparency, part.CanCollide = d.size, d.trans, d.collide
+part.Color, part.Material = d.color, d.mat
+savedHitboxes[part] = nil
+end
+end
+end
+if not alive then
+hideVisual(v, char)
+else
+local visibleNow = isPartVisible(char, head)
+local aimPartObj = char:FindFirstChild(cfg.aimPart) or head
+local predPos = aimPartObj.Position + (cfg.prediction and aimPartObj.AssemblyLinearVelocity * cfg.predAmount or Vector3.zero)
+local aimPart2D, aimOn = cam:WorldToViewportPoint(predPos)
+if (cfg.aim or cfg.flickOnShot) and aimOn and aimPart2D.Z > 0 then
+local screenPt = Vector2.new(aimPart2D.X, aimPart2D.Y)
+local d = (screenPt - aimOrigin2D).Magnitude
+if d < shortestDist and (not cfg.wallCheck or isPartVisible(char, aimPartObj)) then
+shortestDist, bestTargetPart, bestTargetScreen = d, aimPartObj, screenPt
+end
+end
+if not cfg.espEnabled then
+hideVisual(v, char)
+else
+local baseCol = (cfg.useTeamColor and p.TeamColor and p.TeamColor.Color) or ACCENT
+local col = (cfg.visCheckEsp and not visibleNow) and ACCENT_DIM or baseCol
+local fillCol = isBlack and Color3.fromRGB(10, 10, 14) or col
+v.radarDot.Visible = cfg.radar
+if v.radarDot.Visible then
+local delta = root.Position - radarOrigin
+local forward = delta:Dot(flatLook)
+local right = delta:Dot(flatRight)
+local scale = 64 / 250
+local rx = math.clamp(right * scale, -64, 64)
+local ry = math.clamp(-forward * scale, -64, 64)
+v.radarDot.Position = UDim2.new(0.5, rx, 0.5, ry)
+v.radarDot.BackgroundColor3 = visibleNow and col or ACCENT_DIM
+end
+local hl = char:FindFirstChild("EliseyChams")
+if cfg.chams then
+if not hl then
+hl = Instance.new("Highlight", char)
+hl.Name, hl.DepthMode, hl.FillTransparency, hl.OutlineTransparency = "EliseyChams", Enum.HighlightDepthMode.AlwaysOnTop, isBlack and 0.55 or 0.72, 0.1
+end
+hl.FillColor = fillCol
+hl.OutlineColor = visibleNow and Color3.new(1, 1, 1) or col
+elseif hl then hl:Destroy() end
+local top2D, on1 = cam:WorldToViewportPoint(head.Position + Vector3.new(0, 0.85, 0))
+local bot2D, on2 = cam:WorldToViewportPoint(root.Position - Vector3.new(0, 3.05, 0))
+local head2D, headOn = cam:WorldToViewportPoint(head.Position)
+if (on1 or on2) and top2D.Z > 0 then
+v.arrow.Visible = false
+local h = math.abs(bot2D.Y - top2D.Y)
+local w, cx, topY = h * 0.56, top2D.X, math.min(top2D.Y, bot2D.Y)
+v.box.Visible = cfg.box or cfg.fill
+if v.box.Visible then
+v.box.Position, v.box.Size = UDim2.fromOffset(cx - w / 2, topY), UDim2.fromOffset(w, h)
+v.box.BackgroundColor3 = fillCol
+v.box.BackgroundTransparency = cfg.fill and (isBlack and 0.65 or 0.85) or 1
+v.stroke.Enabled, v.outerBlack.Enabled, v.stroke.Color = cfg.box, cfg.box, col
+end
+v.headDot.Visible = cfg.headDot and headOn and head2D.Z > 0
+if v.headDot.Visible then v.headDot.Position, v.headDot.BackgroundColor3 = UDim2.fromOffset(head2D.X, head2D.Y), col end
+if cfg.skeleton then
+local boneList = (hum.RigType == Enum.HumanoidRigType.R15) and R15_BONES or R6_BONES
+for i = 1, 14 do
+local pair, line = boneList[i], v.bones[i]
+local p1, p2 = pair and char:FindFirstChild(pair.a), pair and char:FindFirstChild(pair.b)
+if p1 and p2 then
+local s1, vis1 = cam:WorldToViewportPoint(p1.Position)
+local s2, vis2 = cam:WorldToViewportPoint(p2.Position)
+if (vis1 or vis2) and s1.Z > 0 and s2.Z > 0 then
+local v1, v2 = Vector2.new(s1.X, s1.Y), Vector2.new(s2.X, s2.Y)
+local diff, mid = v2 - v1, (v1 + v2) / 2
+line.Position, line.Size, line.Rotation = UDim2.fromOffset(mid.X, mid.Y), UDim2.fromOffset(diff.Magnitude, 1.3), math.deg(math.atan2(diff.Y, diff.X))
+line.BackgroundColor3 = isBlack and (visibleNow and Color3.fromRGB(235,235,245) or Color3.fromRGB(90,90,100)) or (visibleNow and Color3.fromRGB(255,225,242) or Color3.fromRGB(190,150,175))
+line.Visible = true
+else line.Visible = false end
+else line.Visible = false end
+end
+else for i = 1, 14 do v.bones[i].Visible = false end end
+v.hpBg.Visible, v.topLbl.Visible = cfg.info, cfg.info
+if cfg.info then
+local ratio = hum.MaxHealth > 0 and math.clamp(hum.Health / hum.MaxHealth, 0, 1) or 0
+v.hpBg.Position, v.hpBg.Size = UDim2.fromOffset(cx - w / 2 - 6, topY), UDim2.fromOffset(3, h)
+v.hpBar.Size = UDim2.new(1, 0, ratio, 0)
+v.hpBar.BackgroundColor3 = isBlack and Color3.fromRGB(220, 220, 230) or Color3.fromHSV(ratio * 0.33, 0.85, 1)
+v.topLbl.Position = UDim2.fromOffset(cx, topY - 2)
+v.topLbl.Text = string.format("%s [%dm] %dHP", p.Name, math.floor(dist3D > 0 and dist3D or top2D.Z), math.floor(hum.Health))
+end
+local heldTool = char:FindFirstChildOfClass("Tool")
+v.botLbl.Visible = cfg.weaponEsp and (heldTool ~= nil)
+if v.botLbl.Visible then
+v.botLbl.Position, v.botLbl.TextColor3, v.botLbl.Text = UDim2.fromOffset(cx, topY + h + 2), ACCENT, "[" .. heldTool.Name .. "]"
+end
+v.tracer.Visible = cfg.tracers
+if cfg.tracers then
+local targetPt = Vector2.new(cx, topY + h)
+local screenBottom = Vector2.new(vp.X / 2, vp.Y)
+local diff, mid = targetPt - screenBottom, (screenBottom + targetPt) / 2
+v.tracer.Position, v.tracer.Size, v.tracer.Rotation, v.tracer.BackgroundColor3 = UDim2.fromOffset(mid.X, mid.Y), UDim2.fromOffset(diff.Magnitude, 1), math.deg(math.atan2(diff.Y, diff.X)), col
+end
+else
+hideVisual(v, nil)
+if cfg.offscreenArrows then
+local rel = cam.CFrame:PointToObjectSpace(root.Position)
+local dir2D = Vector2.new(rel.X, -rel.Z)
+if dir2D.Magnitude > 0.01 then
+dir2D = dir2D.Unit
+local rad = math.min(cfg.fovRadius + 22, math.min(vp.X, vp.Y) * 0.42)
+v.arrow.Position = UDim2.fromOffset(aimOrigin2D.X + dir2D.X * rad, aimOrigin2D.Y + dir2D.Y * rad)
+v.arrow.Rotation = math.deg(math.atan2(dir2D.Y, dir2D.X)) + 90
+v.arrow.TextColor3 = col
+v.arrow.Visible = true
+end
+end
+end
+end
+end
+end
+end
+currentBestTarget = bestTargetPart
+if cfg.snapLine and bestTargetScreen and not main.Visible then
+local diff, mid = bestTargetScreen - aimOrigin2D, (aimOrigin2D + bestTargetScreen) / 2
+snapLine.Position, snapLine.Size, snapLine.Rotation, snapLine.Visible = UDim2.fromOffset(mid.X, mid.Y), UDim2.fromOffset(diff.Magnitude, 1.2), math.deg(math.atan2(diff.Y, diff.X)), true
+else snapLine.Visible = false end
+if cfg.aim and bestTargetPart and not main.Visible and isBindDown(binds.aim) then
+local vel = cfg.prediction and bestTargetPart.AssemblyLinearVelocity * cfg.predAmount or Vector3.zero
+cam.CFrame = cam.CFrame:Lerp(CFrame.new(cam.CFrame.Position, bestTargetPart.Position + vel), cfg.smooth)
+end
+trigCooldown = trigCooldown - dt
+if cfg.triggerbot and not main.Visible and trigCooldown <= 0 and myChar then
+local tool = myChar:FindFirstChildOfClass("Tool")
+if tool then
+local shouldFire = false
+local unitRay = cam:ViewportPointToRay(aimOrigin2D.X, aimOrigin2D.Y)
+rayParams.FilterDescendantsInstances = {myChar, cam}
+local res = workspace:Raycast(unitRay.Origin, unitRay.Direction * 1000, rayParams)
+if res and res.Instance then
+local hitModel = res.Instance:FindFirstAncestorOfClass("Model")
+local hitPlr = hitModel and Players:GetPlayerFromCharacter(hitModel)
+local hitHum = hitModel and hitModel:FindFirstChildOfClass("Humanoid")
+if hitPlr and hitHum and hitHum.Health > 0 and (not cfg.teamCheck or isEnemy(hitPlr)) then
+shouldFire = true
+end
+end
+if not shouldFire and bestTargetScreen and (bestTargetScreen - aimOrigin2D).Magnitude <= 18 then
+shouldFire = true
+end
+if shouldFire then
+tool:Activate()
+for _, conn in ipairs(getconnections and getconnections(tool.Activated) or {}) do
+pcall(function() conn:Fire() end)
+end
+local mouseObj = lp:GetMouse()
+if mouseObj and getconnections then
+for _, conn in ipairs(getconnections(mouseObj.Button1Down)) do
+pcall(function() conn:Fire() end)
+end
+end
+spawnBulletTracer()
+lastShotTime = tick()
+trigCooldown = 0.10
+end
+end
+end
+end))
+local function trackChar(p, c)
+if p == lp or cfg.unloaded then return end
+local hum = c:FindFirstChildOfClass("Humanoid") or c:WaitForChild("Humanoid", 5)
+if not hum or cfg.unloaded then return end
+local lastHp = hum.Health
+bind(hum.HealthChanged:Connect(function(hp)
+if cfg.unloaded then return end
+local diff = lastHp - hp; lastHp = hp
+local root, cam = c:FindFirstChild("HumanoidRootPart"), workspace.CurrentCamera
+if diff > 0 and (tick() - lastShotTime) <= 0.45 and isEnemy(p) and root and cam then
+local dir = root.Position - cam.CFrame.Position
+if dir.Magnitude > 0 and dir.Unit:Dot(cam.CFrame.LookVector) > 0.90 then showLog(p.Name, diff, hp, c) end
+end
+end))
+end
+local function bindPlayer(p)
+if p == lp then return end
+createVisual(p)
+if p.Character then task.spawn(trackChar, p, p.Character) end
+bind(p.CharacterAdded:Connect(function(c) trackChar(p, c) end))
+end
+for _, p in ipairs(Players:GetPlayers()) do bindPlayer(p) end
+bind(Players.PlayerAdded:Connect(bindPlayer))
+bind(Players.PlayerRemoving:Connect(removeVisual))
+unloadBtn.MouseButton1Click:Connect(function()
+cfg.unloaded, cfg.noclip, cfg.fly, cfg.hitboxExpand = true, false, false, false
+if cfg.freecam then toggleFreecam(false) end
+restoreHitboxes(); stopFly(); restoreNoclipState(); restoreDefaultSky(); clearMyCharEffects()
+if jumpConn and jumpConn.Connected then jumpConn:Disconnect() end
+if lp.Character then
+local hum = lp.Character:FindFirstChildOfClass("Humanoid")
+if hum then hum.AutoRotate = true; hum.WalkSpeed = 16; hum.JumpPower = 50 end
+end
+if workspace.CurrentCamera then workspace.CurrentCamera.FieldOfView = 70 end
+for _, c in ipairs(conns) do if c and c.Connected then c:Disconnect() end end
+conns = {}
+for p, _ in pairs(visuals) do removeVisual(p) end
+for obj, data in pairs(lootVisuals) do if data.lbl then data.lbl:Destroy() end end
+lootVisuals = {}
+if gui and gui.Parent then gui:Destroy() end
+if script and script.Parent then script:Destroy() end
+end)
